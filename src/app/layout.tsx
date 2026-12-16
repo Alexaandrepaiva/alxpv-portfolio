@@ -5,8 +5,8 @@ import { type Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
-  title: "Alxpv | Portfolio",
-  description: "Full Stack Developer Portfolio",
+  title: "Alexandre Paiva | Agentic Product Engineer",
+  description: "Alexandre Paiva’s portfolio of AI products, software projects and experience in product management and engineering.",
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 

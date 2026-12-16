@@ -40,7 +40,7 @@ export function HeroSection() {
           </a>
           <a
             href={`/cv-${language}.pdf`}
-            download
+            download={`Alexandre-Paiva-CV-${language.toUpperCase()}.pdf`}
             onClick={() => Analytics.track("cv button clicked")}
             className="flex items-center gap-2 py-3 text-sm font-medium hover:underline"
           >
