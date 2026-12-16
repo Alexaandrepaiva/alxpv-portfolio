@@ -8,7 +8,7 @@ export function EducationSection() {
 
   return (
     <div className="w-full">
-      <p className="caption mb-4">03 / {translations.navbar.education}</p>
+      <p className="caption mb-4">05 / {translations.navbar.education}</p>
       <h2 className="page-title">{translations.sections.education.title}</h2>
       <Education />
     </div>

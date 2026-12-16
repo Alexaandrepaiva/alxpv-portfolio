@@ -21,7 +21,9 @@ try {
       `INSERT INTO articles VALUES (?, ?, ?)
       ON CONFLICT(slug) DO UPDATE SET date=excluded.date, content=excluded.content`,
     ).run(slug, date, JSON.stringify(translations));
-    console.log("/blog/" + slug);
+    console.log(
+      ["en", "pt", "es"].map((lang) => `/${lang}/blog/${slug}`).join("\n"),
+    );
   } else {
     const row = db.prepare("SELECT * FROM articles WHERE slug=?").get(value);
     if (!row) throw new Error("Unknown slug");

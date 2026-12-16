@@ -25,4 +25,10 @@ Use a lowercase hyphenated slug, a calendar date in YYYY-MM-DD format and
 translations under en, es and pt. Each translation contains title, topic,
 summary and a paragraphs array of plain strings. The date is for ordering,
 not scheduling. Restart the dev server after changing data, then review
-`/#blog`, `/blog` and `/blog/<slug>`. Commit the SQLite file and deploy to publish.
+`/en#blog`, `/en/blog` and `/en/blog/<slug>` (also under `/pt` and `/es`). Commit the SQLite file and deploy to publish.
+
+An optional top-level `cover` may point to a local image, for example
+`/articles/cover.webp` in the public directory. Use the same slug across
+translations. Set `SITE_URL` to the public origin if the Vercel production
+domain is not the desired canonical domain. A project's optional
+`caseStudySlug` links to a published article in the visitor's language.

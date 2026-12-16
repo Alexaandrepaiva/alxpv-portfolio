@@ -1,10 +1,10 @@
 export const en = {
   footer: {
-    rights: "All rights reserved to Alexandre Paiva"
+    rights: "All rights reserved to Alexandre Paiva",
   },
   blog: {
-    title: "Field notebook",
-    open: "Open the full notebook",
+    title: "Thinking Out Loud",
+    open: "More things worth thinking about",
     all: "All articles",
     search: "Search by title, topic or summary",
     from: "From",
@@ -17,39 +17,47 @@ export const en = {
     page: "Page",
     of: "of",
     empty: "No articles published yet.",
+    subtitle:
+      "Ideas I’m testing about AI agents, the tools they use and what it takes to earn trust in financial products.",
+    minutes: "min read",
+    copy: "Copy article link",
+    copied: "Link copied",
+    manual: "Select the link to copy it",
   },
   navbar: {
     blog: "Field notes",
     home: "Home",
     about: "My story",
-    experience: "Impact trail",
+    experience: "Work history",
     education: "Learning path",
-    projects: "Ideas in code"
+    projects: "Ideas in code",
   },
   theme: {
     toggle: "Toggle theme",
     dark: "Dark theme",
-    light: "Light theme"
+    light: "Light theme",
   },
   stats: {
     yearsOfExperience: "Years of Experience",
-    projectsCompleted: "Projects Completed"
+    projectsCompleted: "Projects Completed",
   },
   hero: {
-    viewProjects: "View projects",
-    intro: "I build digital products that bring AI agents into everyday work.",
+    intro: "Building products for an agent-first world.",
     play: "Play animation",
     pause: "Pause animation",
     language: "Language",
     title: "Alexandre Paiva",
-    subtitles: ["Engineering Vision into Reality", "Computer Engineer", "Agentic Product Engineer", "Software Developer", "Artificial Intelligence Enthusiast", "Tennis Player", "Aspiring Sommelier"],
     description: "Agentic Product Engineer",
-    downloadCV: "Download CV"
+    downloadCV: "Download CV",
+    detail:
+      "I’m a computer engineer who’s led product teams. Today I work on Agent Experience (AX), designing how AI agents understand what people want and when to hand control back.",
+    read: "Explore my thinking",
+    building: "See what I’m building",
   },
   languages: {
     en: "English",
     es: "Spanish",
-    pt: "Portuguese"
+    pt: "Portuguese",
   },
   social: {
     linkedin: "LinkedIn",
@@ -59,8 +67,8 @@ export const en = {
       email: "Send your best job offer",
       linkedin: "Certifications, projects, and professional network",
       github: "Code activities and personal projects repositories",
-      twitter: "Tech and Finance inspirations"
-    }
+      twitter: "Tech and Finance inspirations",
+    },
   },
   sections: {
     experience: {
@@ -72,7 +80,8 @@ export const en = {
           startDate: "October 2025",
           endDate: "February 2026",
           duration: "5 months",
-          summary: "Led product vision and growth strategy for an EdTech platform connecting students with tutors. Focused on quality restructuring to turn user experience into a competitive advantage while ensuring operational excellence and satisfaction at scale. Increased CSAT by 16%, reduced critical accounts by 88.8%, and helped consolidate a 4.9★ rating across 500k+ downloads on App Store and Play Store."
+          summary:
+            "I led product strategy and growth for a platform connecting students with tutors. As we reworked service quality, CSAT rose 16% and critical accounts fell 88.8%. The apps reached a 4.9★ rating across more than 500,000 downloads on the App Store and Google Play.",
         },
         {
           role: "Product Manager",
@@ -80,7 +89,8 @@ export const en = {
           startDate: "April 2024",
           endDate: "September 2025",
           duration: "1 year 6 months",
-          summary: "Orchestrated the roadmap from concept to launch, focusing on AI integration and high-engagement features. Spearheaded the AI Writing Corrector launch with Handwriting OCR and instant ENEM-style feedback, launched the Live Voice Call feature that became the platform's highest-value interaction channel, and optimized Q&A and essay grading algorithms using user research and usage metrics."
+          summary:
+            "I led the launch of an AI essay reviewer that reads handwriting with OCR and returns immediate feedback using ENEM criteria. I also launched live voice calls, which became our most valuable interaction channel. Student interviews and usage data guided changes to question routing and essay grading.",
         },
         {
           role: "Junior Software Developer",
@@ -88,7 +98,8 @@ export const en = {
           startDate: "April 2024",
           endDate: "September 2025",
           duration: "1 year 6 months",
-          summary: "Took on expanded responsibilities across backend and architecture development using Meteor.js and MongoDB, bridging product requirements and technical execution. Built the Voice Call infrastructure supporting 20k+ session hours in the first six months, architected TutorMundi's AI 'Teco' powering 85% of tutoring sessions in H1 2025, and scaled backend architecture to support 500,000+ tutoring sessions without performance degradation."
+          summary:
+            "I built the voice infrastructure that handled over 20,000 hours in six months. I designed Teco, the AI behind 85% of tutoring sessions in the first half of 2025, and scaled the Meteor.js and MongoDB backend to support over 500,000 sessions without performance degradation.",
         },
         {
           role: "Software Developer Intern",
@@ -96,15 +107,8 @@ export const en = {
           startDate: "April 2023",
           endDate: "March 2024",
           duration: "1 year",
-          summary: "Trained in the company's core technologies and tools, including Meteor.js, Node.js, and NoSQL (MongoDB), as well as design (Figma) and data analytics platforms (Amplitude, Metabase). I actively participated in the full development lifecycle, from providing support and fixing bugs in production to code maintenance and implementing new platform features, always focusing on delivering robust, scalable, and high-quality code aligned with company standards."
-        },
-        {
-          role: "Software Developer",
-          company: "CIAvEx",
-          startDate: "August 2024",
-          endDate: "December 2024",
-          duration: "5 months",
-          summary: "Engineered a Python-based desktop simulator for helicopter radio navigation and communication equipment where I implemented mathematical models for radio signal propagation and navigation algorithms, created a user-friendly interface allowing instructors to create various training scenarios while I collaborated with aviation experts to ensure simulator accuracy and educational effectiveness."
+          summary:
+            "Support tickets gave me a close look at where students got stuck. I followed issues from production fixes to new features, using Meteor.js, Node.js and MongoDB alongside Figma, Amplitude and Metabase.",
         },
         {
           role: "CEO",
@@ -112,7 +116,8 @@ export const en = {
           startDate: "January 2023",
           endDate: "December 2023",
           duration: "1 year",
-          summary: "Responsible for setting the strategic direction and managing the executive board. My leadership focused on ensuring sustainable growth, internal cohesion, and aligning all operations with the organization's long-term vision while representing the company within the junior enterprise ecosystem and with institutional partners."
+          summary:
+            "I led the executive board, set priorities across teams and represented the company with institutional partners and other student enterprises.",
         },
         {
           role: "Head of Software Engineering",
@@ -120,7 +125,8 @@ export const en = {
           startDate: "August 2022",
           endDate: "December 2022",
           duration: "5 months",
-          summary: "Responsible for managing the Software Development group, leading the entire project lifecycle from new business prospecting and technical assessment to final solution delivery. Focused on creating commercial proposals, defining project scope, timelines, and costs, and coordinating development teams to ensure technical excellence and strategic alignment with client objectives."
+          summary:
+            "I led the software group from the first client conversation through delivery. I translated technical constraints into scope, cost estimates and timelines, then coordinated the development teams.",
         },
         {
           role: "Software Development Consultant",
@@ -128,12 +134,34 @@ export const en = {
           startDate: "January 2022",
           endDate: "July 2022",
           duration: "7 months",
-          summary: "Developed web solutions for external clients, participating in the entire project lifecycle, from requirement gathering and direct client communication to implementation and results tracking. Stack used: JavaScript, React, React-Native, TypeScript, Next.js, Node.js, and Firebase."
-        }
-      ]
+          summary:
+            "I worked directly with clients to define requirements, ship web and mobile solutions and follow up on results using JavaScript, TypeScript, React, React Native, Next.js, Node.js and Firebase.",
+        },
+      ],
+      progression:
+        "I went from intern to Head of Product in two and a half years. Shipping the voice infrastructure while leading the product launch gave me responsibility for both the service and the experience it enabled.",
+      current: {
+        company: "Teller",
+        role: "Founding Product Engineer",
+        period: "March 2026 — Present",
+        title: "Building What's Next",
+        story: [
+          "After building software and leading products, I wanted to be there when the first product decisions were still open. I joined Teller to explore what people are willing to delegate to an AI agent when their own money is involved.",
+          "As a Founding Product Engineer, I shape product strategy and build the capabilities agents use to interpret financial data and act on someone’s behalf. Deciding when an agent should ask a question is as much a part of that work as designing the tools it can call.",
+        ],
+        link: "Discover what we’re building",
+        domains: [
+          "Agent Experience (AX)",
+          "Agentic AI",
+          "Product Engineering",
+          "MCP",
+          "Open Finance",
+          "Agentic Finance",
+        ],
+      },
     },
     education: {
-      title: "Academic Footprints",
+      title: "Where It All Began",
       items: [
         {
           degree: "Bachelor in Computer Engineering",
@@ -141,7 +169,8 @@ export const en = {
           startDate: "2021",
           endDate: "2025",
           duration: "5 years",
-          summary: "Brazil's highest-ranked public engineering institution according to ENADE. Coursework included: Advanced Algorithms, Linear Algebra, Numerical Methods, Calculus, Probability & Statistics, Machine Learning Fundamentals."
+          summary:
+            "Algorithms, linear algebra and numerical methods taught me to make assumptions explicit. Calculus, probability and statistics gave me tools to test them in machine learning models.",
         },
         {
           degree: "International High School",
@@ -149,7 +178,8 @@ export const en = {
           startDate: "2016",
           endDate: "2018",
           duration: "3 years",
-          summary: "Complete high school abroad focusing in math, science and physics subjects. Complemented the graduation with CAPE exams, getting highest score in Applied Mathematics, Statistics and Physics."
+          summary:
+            "I studied mathematics and science in Guyana and earned top marks in Applied Mathematics, Statistics and Physics on the CAPE exams.",
         },
         {
           degree: "National High School",
@@ -157,68 +187,73 @@ export const en = {
           startDate: "2016",
           endDate: "2018",
           duration: "3 years",
-          summary: "While living abroad still managed to graduate at high school remotely in Brazil."
-        }
-      ]
+          summary:
+            "While living in Guyana, I completed the Brazilian high school curriculum remotely.",
+        },
+      ],
     },
     projects: {
-      title: "Built & Shipped",
+      title: "Turning Ideas into Reality",
       actions: {
         viewApp: "View app",
+        restricted: "Private repository",
+        readStudy: "Read case study",
         viewCode: "View code",
       },
       items: [
         {
           name: "Simulador de tiro",
           description:
-            "Shooting-range simulator to practice aim and timing with simple scoring. Relevant as a game mechanics + computer-vision experiment. Stack: Python, Pygame, OpenCV.",
+            "A computer vision experiment connecting camera input to a game loop. The challenge was keeping visual feedback and scoring in sync.",
           imageAlt: "Simulador de tiro project screenshot",
         },
         {
           name: "ObraPlan",
           description:
-            "Construction budgeting and planning app to import reports and generate estimates. Relevant for speeding up quotes and organizing execution. Stack: Nuxt 3 (Vue), Tailwind, MongoDB.",
+            "Construction estimates often start with a report that someone has to retype. ObraPlan imports the report and turns it into a budget that can be used to plan the work.",
           imageAlt: "ObraPlan project screenshot",
         },
         {
           name: "Chinese-kart",
           description:
-            "3D kart racing game with AI opponents and physics. Relevant as a Panda3D/MVC example and gameplay prototype. Stack: Python, Panda3D, NumPy.",
+            "A kart race brings physics, AI opponents and rendering into the same loop. I used MVC to separate the simulation from the scene in Panda3D.",
           imageAlt: "Chinese-kart project screenshot",
         },
         {
           name: "Mechanical Engineer Portfolio",
           description:
-            "Portfolio site to showcase work, experience, and contact. Relevant as a production-ready personal website. Stack: Next.js, TypeScript, Tailwind.",
+            "An engineer needed a single place to show her work and make it easy to get in touch. The site brings projects, experience and contact into one responsive reading path.",
           imageAlt: "Mechanical Engineer Portfolio project screenshot",
         },
         {
           name: "CampoBasicoRPG",
           description:
-            "RPG starter project to build core systems and a simple gameplay loop. Relevant as a foundation to extend mechanics and progression. Stack: (add after syncing repo locally).",
+            "I used a small RPG to explore how a basic loop of player decisions and game responses could support more elaborate progression later.",
           imageAlt: "CampoBasicoRPG project screenshot",
         },
         {
           name: "Stock-price-tracker",
           description:
-            "Asset price tracker to monitor tickers and notify users. Relevant for scheduled jobs and data fetching in a web app. Stack: Django, Celery, Redis.",
+            "Checking prices on a schedule shouldn’t depend on someone keeping a browser open. Celery and Redis handle background checks while Django manages the tickers and alerts.",
           imageAlt: "Stock-price-tracker project screenshot",
         },
         {
           name: "Tutor Mundi Challenge",
           description:
-            "Technical challenge project focused on shipping a polished, responsive UI. Relevant as a fast delivery and fundamentals showcase. Stack: (add after syncing repo locally).",
+            "A front-end challenge about keeping an interface usable across screen sizes. I focused on how the layout and visual hierarchy adapt as space gets tighter.",
           imageAlt: "Tutor Mundi Challenge project screenshot",
         },
-      ]
-    }
+      ],
+      subtitle: "Where curiosity becomes something tangible.",
+    },
   },
   about: {
-    title: "Who am I?",
+    title: "Beyond the Résumé",
     paragraphs: [
-      "Computer Engineer specialized in transforming strategic vision into scalable tech products that deliver measurable impact.",
-      "Planned and developed high-impact features including live voice tutoring systems and AI-powered platforms with OCR capabilities at an edTech company, successfully turning ambitious concepts into production-ready solutions.",
-      "My expertise spans product management and full-stack development, enabling me to bridge strategic vision with technical execution through data analysis, user research, and modern web technologies (React, Node.js, Next.js, AI integration).",
-    ]
-  }
-}
+      "I like taking things apart until I can explain how they work. The harder question is which parts are worth putting back together.",
+      "At the Military Institute of Engineering (IME), computer engineering taught me to break difficult problems into assumptions I could test. Writing software gave me a way to test them with people.",
+      "At TutorMundi, I worked on both sides of a voice call. I built the infrastructure behind it and helped decide where a conversation could teach more than a written answer. That’s what draws me to building a company from the ground up. A single decision can change the code, the economics and the experience.",
+      "Now I’m interested in what happens when someone delegates that decision to an agent. How much context does it need? Which choices should always stay with the person?",
+    ],
+  },
+};

@@ -10,6 +10,10 @@ const translation = z.object({
 
 export const articleSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  cover: z
+    .string()
+    .regex(/^\/[\w/-]+\.(png|webp|jpe?g|avif)$/i)
+    .optional(),
   date: z.string().date(),
   en: translation,
   es: translation,

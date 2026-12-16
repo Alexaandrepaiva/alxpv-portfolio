@@ -1,11 +1,13 @@
 "use client";
 
+import { Download } from "lucide-react";
+import { Analytics } from "~/lib/analytics";
 import Image from "next/image";
 import { useLanguage } from "~/contexts/LanguageContext";
 import { ExperienceStats } from "~/components/ExperienceStats";
 
 export function AboutSection() {
-  const { translations } = useLanguage();
+  const { translations, language } = useLanguage();
 
   return (
     <div className="mx-auto w-full max-w-5xl">
@@ -42,7 +44,15 @@ export function AboutSection() {
             </p>
           ))}
 
-          {/* Experience Stats - Desktop Only */}
+          <a
+            href={`/cv-${language}.pdf`}
+            download={`Alexandre-Paiva-CV-${language.toUpperCase()}.pdf`}
+            onClick={() => Analytics.trackWithLabel("ui:about:cv", language)}
+            className="inline-flex w-fit items-center gap-2 py-2 text-sm font-medium hover:underline"
+          >
+            {translations.hero.downloadCV}
+            <Download size={16} />
+          </a>
           <div className="mt-4 hidden justify-start md:flex">
             <ExperienceStats />
           </div>

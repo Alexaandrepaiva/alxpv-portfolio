@@ -65,6 +65,9 @@ export function BlogArchive({ posts }: { posts: ArticlePreview[] }) {
   return (
     <section className="mx-auto w-full max-w-5xl py-12 md:py-20">
       <h1 className="page-title">{t.title}</h1>
+      <p className="mb-8 max-w-2xl text-lg text-muted-foreground">
+        {t.subtitle}
+      </p>
       <div
         role="search"
         className="grid grid-cols-2 items-end gap-3 md:grid-cols-[1fr_10rem_10rem]"

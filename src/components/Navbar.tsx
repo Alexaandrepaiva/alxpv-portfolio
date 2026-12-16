@@ -10,9 +10,10 @@ import { ThemeToggle } from "./ThemeToggle";
 import { Analytics } from "~/lib/analytics";
 
 export function Navbar() {
-  const { translations: t } = useLanguage();
+  const { translations: t, language } = useLanguage();
   const path = usePathname();
-  const home = path === "/";
+  const base = "/" + language;
+  const home = path === base;
   const NavLink = home ? "a" : Link;
   const header = useRef<HTMLElement>(null);
   const [active, setActive] = useState("");
@@ -74,7 +75,7 @@ export function Navbar() {
       className="sticky top-0 z-50 flex flex-wrap items-center justify-between border-b bg-background/95 py-3 backdrop-blur md:py-5"
     >
       <NavLink
-        href="/#home"
+        href={base + "#home"}
         aria-label={t.navbar.home}
         onClick={() => Analytics.track("logo clicked")}
         className="flex min-h-11 items-center"
@@ -98,11 +99,11 @@ export function Navbar() {
       </NavLink>
       <nav className="order-last mt-2 flex w-full justify-between lg:order-none lg:mt-0 lg:w-auto lg:gap-4 xl:gap-8">
         {(
-          ["about", "experience", "education", "projects", "blog"] as const
+          ["about", "blog", "experience", "projects", "education"] as const
         ).map((key) => (
           <NavLink
             key={key}
-            href={!home && key === "blog" ? "/blog" : "/#" + key}
+            href={!home && key === "blog" ? base + "/blog" : base + "#" + key}
             aria-current={active === key ? "location" : undefined}
             onClick={() =>
               Analytics.trackWithLabel(key + " button clicked", "navbar")

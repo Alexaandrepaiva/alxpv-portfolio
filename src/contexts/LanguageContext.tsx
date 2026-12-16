@@ -1,43 +1,17 @@
 "use client";
+import { createContext, useContext, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import type { Language, dictionaries } from "~/lib/locales";
 
-import React, { createContext, useContext, useState } from "react";
-import { en } from "~/translations/en";
-import { es } from "~/translations/es";
-import { pt } from "~/translations/pt";
+type Locale = { language: Language; translations: typeof dictionaries.en };
+const LanguageContext = createContext<Locale | null>(null);
 
-type Language = "en" | "es" | "pt";
-type Translations = typeof en;
-
-interface LanguageContextType {
-  language: Language;
-  translations: Translations;
-  setLanguage: (lang: Language) => void;
-}
-
-const translations = {
-  en,
-  es,
-  pt,
-};
-
-const LanguageContext = createContext<LanguageContextType | undefined>(
-  undefined,
-);
-
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
-
-  React.useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
-  const value = {
-    language,
-    translations: translations[language],
-    setLanguage,
-  };
-
+export function LanguageProvider({
+  children,
+  ...locale
+}: Locale & { children: ReactNode }) {
   return (
-    <LanguageContext.Provider value={value}>
+    <LanguageContext.Provider value={locale}>
       {children}
     </LanguageContext.Provider>
   );
@@ -45,8 +19,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
 export function useLanguage() {
   const context = useContext(LanguageContext);
-  if (context === undefined) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
+  const router = useRouter();
+  if (!context) throw new Error("Missing LanguageProvider");
+  function setLanguage(next: Language) {
+    const { pathname, search, hash } = window.location;
+    router.replace("/" + next + pathname.slice(3) + search + hash, {
+      scroll: false,
+    });
   }
-  return context;
+  return { ...context, setLanguage };
 }
