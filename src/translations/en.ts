@@ -4,10 +4,10 @@ export const en = {
   },
   navbar: {
     home: "Home",
-    about: "About",
-    experience: "Experience",
-    education: "Education",
-    projects: "Projects"
+    about: "My story",
+    experience: "Impact trail",
+    education: "Learning path",
+    projects: "Ideas in code"
   },
   theme: {
     toggle: "Toggle theme",
@@ -19,6 +19,7 @@ export const en = {
     projectsCompleted: "Projects Completed"
   },
   hero: {
+    viewProjects: "View projects",
     intro: "I build digital products that bring AI agents into everyday work.",
     play: "Play animation",
     pause: "Pause animation",

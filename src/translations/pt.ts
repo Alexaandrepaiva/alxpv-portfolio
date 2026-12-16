@@ -4,10 +4,10 @@ export const pt = {
   },
   navbar: {
     home: "Início",
-    about: "Sobre",
-    experience: "Experiência",
-    education: "Educação",
-    projects: "Projetos"
+    about: "Minha história",
+    experience: "Rastros de impacto",
+    education: "Trilha acadêmica",
+    projects: "Ideias em código"
   },
   theme: {
     toggle: "Alternar tema",
@@ -19,6 +19,7 @@ export const pt = {
     projectsCompleted: "Projetos Concluídos"
   },
   hero: {
+    viewProjects: "Ver projetos",
     intro: "Crio produtos digitais que integram agentes de IA ao trabalho do dia a dia.",
     play: "Reproduzir animação",
     pause: "Pausar animação",

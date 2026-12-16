@@ -13,30 +13,20 @@ export function Sculpture() {
   const phase = useRef(0);
   useEffect(() => {
     const el = canvas.current;
-    const ctx = el?.getContext("2d");
-    if (!el || !ctx) return;
+    const context = el?.getContext("2d");
+    if (!el || !context) return;
+    const ctx = context;
     let disposed = false;
     let cleanup = () => {};
     void import("three")
-      .then(({ TorusKnotGeometry, Vector3, Euler }) => {
+      .then(({ PerspectiveCamera, Vector3 }) => {
         if (disposed) return;
-        // Paint cross sections back to front so the near loops hide the far ones.
-        const count = 192,
-          sides = 48;
-        const geometry = new TorusKnotGeometry(1, 0.36, count, sides, 2, 3);
-        const rings = Array.from({ length: count }, (_, i) => ({
-          points: Array.from({ length: sides }, (_, j) =>
-            new Vector3().fromBufferAttribute(
-              geometry.attributes.position!,
-              i * (sides + 1) + j,
-            ),
-          ),
-          path: new Path2D(),
-          depth: 0,
-        }));
-        geometry.dispose();
-        const v = new Vector3(),
-          rotation = new Euler();
+        const camera = new PerspectiveCamera(45, 1, 0.1, 30);
+        const point = new Vector3();
+        const surface = getComputedStyle(el).backgroundColor;
+        const ink = theme === "dark" ? "#eee" : "#050505";
+        const rows = 76;
+        const columns = 160;
         let frame = 0,
           last = 0,
           x = 0,
@@ -46,33 +36,67 @@ export function Sculpture() {
         const reduced = matchMedia("(prefers-reduced-motion: reduce)");
         function draw() {
           const time = phase.current;
-          rotation.set(
-            0.32 + 0.18 * Math.sin(time) + y,
-            0.3 * Math.cos(time) + x,
-            0.35 + time * 0.32,
-          );
-          for (const ring of rings) {
-            const path = new Path2D();
-            let z = 0;
-            for (const point of ring.points) {
-              v.copy(point).applyEuler(rotation);
-              path.lineTo(300 + v.x * 149, 300 + v.y * 149);
-              z += v.z;
-            }
-            path.closePath();
-            ring.path = path;
-            ring.depth = z / sides;
+          const cx = 320 + x * 65 + Math.sin(time * 0.4) * 14;
+          const cy = 204 + y * 50 + Math.cos(time * 0.6) * 10;
+          ctx.fillStyle = surface;
+          ctx.fillRect(0, 0, 600, 600);
+          ctx.fillStyle = ink;
+          for (let i = 1; i < 105; i++) {
+            ctx.globalAlpha = 0.32 + 0.24 * Math.sin(i + time);
+            ctx.beginPath();
+            ctx.arc(
+              300 + Math.sin(i * 39) * 265,
+              40 + ((i * 173) % 290),
+              i % 4 === 0 ? 1.4 : 0.75,
+              0,
+              Math.PI * 2,
+            );
+            ctx.fill();
           }
-          ctx!.clearRect(0, 0, 600, 600);
-          ctx!.fillStyle = theme === "dark" ? "#181a16" : "#f6f5ef";
-          ctx!.lineWidth = 1.45;
-          for (const ring of rings.sort((a, b) => a.depth - b.depth)) {
-            ctx!.fill(ring.path);
-            ctx!.strokeStyle =
-              theme === "dark"
-                ? `rgba(208,220,169,${0.65 + ring.depth * 0.25})`
-                : `rgba(55,69,31,${0.72 + ring.depth * 0.22})`;
-            ctx!.stroke(ring.path);
+          ctx.globalAlpha = 1;
+          const glow = ctx.createRadialGradient(cx, cy, 99, cx, cy, 202);
+          glow.addColorStop(0, theme === "dark" ? "#ffffff55" : "#00000022");
+          glow.addColorStop(1, "transparent");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, 600, 600);
+          // Two offset discs leave a crescent along the moving limb.
+          for (const offset of [0, 1]) {
+            ctx.beginPath();
+            ctx.arc(
+              cx + offset * (22 + 10 * Math.sin(time)),
+              cy + offset * 15,
+              104 - offset * 4,
+              0,
+              Math.PI * 2,
+            );
+            ctx.fillStyle = offset ? surface : ink;
+            ctx.fill();
+          }
+          camera.position.set(x, 1.45 + y * 0.4, 5);
+          camera.lookAt(0, 1, 0);
+          camera.updateMatrixWorld();
+          ctx.strokeStyle = ink;
+          // Draw from the horizon forward so each ridge masks the one behind it.
+          for (let i = 0; i < rows; i++) {
+            const depth = i / (rows - 1);
+            const z = -4 + depth * 6.6;
+            ctx.beginPath();
+            for (let j = 0; j <= columns; j++) {
+              const u = j / columns - 0.5;
+              const px = u * (5 - z) * 0.84;
+              const wave =
+                0.32 * Math.sin(px * 2.3 + z * 1.4 + time) +
+                0.13 * Math.sin(px * 4 - z * 2.2 - time * 0.7) +
+                0.5 * Math.cos(px * 1.3 - z * 0.8 + time * 0.4);
+              const height = 0.65 + wave * 0.75 - depth * 0.45;
+              point.set(px, height, z).project(camera);
+              ctx.lineTo(300 + 300 * point.x, 300 - 300 * point.y);
+            }
+            ctx.lineWidth = 0.55 + depth * 0.82;
+            ctx.lineTo(650, 750);
+            ctx.lineTo(-50, 750);
+            ctx.fill();
+            ctx.stroke();
           }
         }
         function tick(now: number) {
@@ -122,20 +146,11 @@ export function Sculpture() {
   }, [theme, paused]);
   return (
     <figure className="relative mx-auto aspect-square w-full max-w-[22rem] md:max-w-none">
-      <div
+      <canvas
+        ref={canvas}
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(circle,currentColor_0.7px,transparent_1px)] bg-[size:19px_19px] opacity-15"
+        className="relative size-full bg-background [mask-image:radial-gradient(ellipse,black_48%,transparent_72%)]"
       />
-      <canvas ref={canvas} aria-hidden className="relative size-full" />
-      {!ready && (
-        <div
-          aria-hidden
-          className="absolute inset-[20%] rounded-full border-[24px] border-double border-[var(--ink)]"
-        />
-      )}
-      <figcaption className="caption absolute bottom-2 left-0">
-        FIG. 01 / T(2,3)
-      </figcaption>
       {ready && (
         <button
           aria-label={paused ? t.hero.play : t.hero.pause}

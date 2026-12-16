@@ -4,27 +4,27 @@
 
 @layer base {
   :root {
-    --ink: #536331;
-    --halo: #53633120;
+    --ink: #000000;
+    --halo: #00000020;
     --background: 50 28% 95%;
-    --foreground: 20 14.3% 4.1%;
+    --foreground: 0 0% 0%;
     --card: 50 28% 95%;
-    --card-foreground: 20 14.3% 4.1%;
+    --card-foreground: 0 0% 0%;
     --popover: 50 28% 95%;
-    --popover-foreground: 20 14.3% 4.1%;
-    --primary: 24 9.8% 10%;
-    --primary-foreground: 60 9.1% 97.8%;
-    --secondary: 60 4.8% 95.9%;
-    --secondary-foreground: 24 9.8% 10%;
-    --muted: 60 4.8% 95.9%;
-    --muted-foreground: 70 5% 35%;
-    --accent: 60 4.8% 95.9%;
-    --accent-foreground: 24 9.8% 10%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 96%;
+    --secondary: 0 0% 90%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 35%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 0%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 50 8% 82%;
-    --input: 50 8% 82%;
-    --ring: 20 14.3% 4.1%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 0 0% 82%;
+    --input: 0 0% 82%;
+    --ring: 0 0% 0%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -33,27 +33,27 @@
     --radius: 0.5rem;
   }
   .dark {
-    --ink: #c0cf94;
-    --halo: #c0cf9420;
-    --background: 90 8% 9.5%;
-    --foreground: 60 9.1% 97.8%;
-    --card: 90 8% 9.5%;
-    --card-foreground: 60 9.1% 97.8%;
-    --popover: 90 8% 9.5%;
-    --popover-foreground: 60 9.1% 97.8%;
-    --primary: 60 9.1% 97.8%;
-    --primary-foreground: 24 9.8% 10%;
-    --secondary: 12 6.5% 15.1%;
-    --secondary-foreground: 60 9.1% 97.8%;
-    --muted: 12 6.5% 15.1%;
-    --muted-foreground: 60 6% 70%;
-    --accent: 12 6.5% 15.1%;
-    --accent-foreground: 60 9.1% 97.8%;
+    --ink: #dedede;
+    --halo: #dedede20;
+    --background: 0 0% 3%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 13%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 0 0% 13%;
+    --accent-foreground: 0 0% 96%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 80 5% 23%;
-    --input: 12 6.5% 15.1%;
-    --ring: 24 5.7% 82.9%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 0 0% 19%;
+    --input: 0 0% 13%;
+    --ring: 0 0% 83%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -80,14 +80,61 @@
     @apply mb-8 text-4xl font-medium tracking-[-0.055em] sm:text-5xl lg:text-6xl;
   }
 }
+
+header nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+}
+header nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  main > * {
-    animation: reveal 450ms ease-out;
+  header nav a::after {
+    transition: transform 300ms ease;
   }
-  @keyframes reveal {
+  main .caption {
+    animation: trace 360ms ease-out both;
+  }
+  .page-title,
+  main > section h1 {
+    animation: uncover 480ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  }
+  .page-title + div,
+  main > section figure {
+    animation: settle 510ms 80ms cubic-bezier(0.18, 0.75, 0.2, 1) both;
+  }
+  @keyframes trace {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes uncover {
+    from {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(15px);
+    }
+    to {
+      clip-path: inset(-10%);
+      transform: translateY(0);
+    }
+  }
+  @keyframes settle {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
     }
   }
 }

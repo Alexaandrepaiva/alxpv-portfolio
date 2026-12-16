@@ -31,7 +31,7 @@ export function HeroSection() {
             }
             className="flex items-center gap-4 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
           >
-            {t.navbar.projects}
+            {t.hero.viewProjects}
             <ArrowUpRight size={17} />
           </Link>
           <a

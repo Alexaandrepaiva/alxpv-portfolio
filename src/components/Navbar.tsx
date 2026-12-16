@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useLanguage } from "~/contexts/LanguageContext";
@@ -15,20 +16,26 @@ export function Navbar() {
         href="/"
         aria-label={t.navbar.home}
         onClick={() => Analytics.track("logo clicked")}
-        className="flex items-center gap-2 text-xl font-semibold tracking-[-.06em]"
+        className="flex min-h-11 items-center"
       >
-        <svg
-          aria-hidden
-          width="30"
-          height="30"
-          viewBox="0 0 30 30"
-          fill="currentColor"
-        >
-          <path d="M0 26 12 4h5L5 26zm9 0L20 6l10 20h-6l-4-9-5 9z" />
-        </svg>
-        alxpv
+        <Image
+          src="/alxpv-black.png"
+          alt="ALXPV Logo"
+          width={80}
+          height={30}
+          className="h-auto dark:hidden"
+          priority
+        />
+        <Image
+          src="/alxpv-white.png"
+          alt="ALXPV Logo"
+          width={80}
+          height={30}
+          className="hidden h-auto dark:block"
+          priority
+        />
       </Link>
-      <nav className="order-last mt-2 flex w-full justify-between md:order-none md:mt-0 md:w-auto md:gap-6 lg:gap-10">
+      <nav className="order-last mt-2 flex w-full justify-between lg:order-none lg:mt-0 lg:w-auto lg:gap-6 xl:gap-10">
         {(["about", "experience", "education", "projects"] as const).map(
           (key) => (
             <Link
@@ -38,9 +45,14 @@ export function Navbar() {
               onClick={() =>
                 Analytics.trackWithLabel(key + " button clicked", "navbar")
               }
-              className="py-3 text-[clamp(.73rem,3.35vw,.9rem)] font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current]:text-[var(--ink)] aria-[current]:underline aria-[current]:underline-offset-8"
+              className="relative flex min-h-11 flex-1 items-center justify-center text-balance text-center text-xs font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current]:text-[var(--ink)] sm:text-sm lg:flex-none"
             >
-              {t.navbar[key]}
+              <span>
+                {t.navbar[key].split(" ").slice(0, -1).join(" ")}{" "}
+                <span className="block sm:inline">
+                  {t.navbar[key].split(" ").at(-1)}
+                </span>
+              </span>
             </Link>
           ),
         )}
