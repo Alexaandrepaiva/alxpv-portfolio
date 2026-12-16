@@ -4,10 +4,10 @@ export const es = {
   },
   navbar: {
     home: "Inicio",
-    about: "Acerca de",
-    experience: "Experiencia",
-    education: "Educación",
-    projects: "Proyectos"
+    about: "Mi historia",
+    experience: "Huellas de impacto",
+    education: "Ruta académica",
+    projects: "Ideas en código"
   },
   theme: {
     toggle: "Cambiar tema",
@@ -19,6 +19,11 @@ export const es = {
     projectsCompleted: "Proyectos Completados"
   },
   hero: {
+    viewProjects: "Ver proyectos",
+    intro: "Creo productos digitales que integran agentes de IA en el trabajo diario.",
+    play: "Reproducir animación",
+    pause: "Pausar animación",
+    language: "Idioma",
     title: "Alexandre Paiva",
     subtitles: ["Convirtiendo Visión en Realidad", "Ingeniero en Computación", "Agentic Product Engineer", "Desarrollador de Software", "Entusiasta de la Inteligencia Artificial", "Jugador de Tenis", "Aspirante a Sommelier"],
     description: "Agentic Product Engineer",
@@ -141,12 +146,53 @@ export const es = {
     },
     projects: {
       title: "Desarrollados y Entregados",
+      actions: {
+        viewApp: "Ver aplicación",
+        viewCode: "Ver código",
+      },
       items: [
         {
-          name: "Proyecto Alpha",
-          description: "Una aplicación web revolucionaria",
-          technologies: ["React", "Node.js", "PostgreSQL"]
-        }
+          name: "Simulador de tiro",
+          description:
+            "Simulador de tiro para practicar puntería y timing con una puntuación simple. Relevante como experimento de mecánicas de juego y visión por computadora. Stack: Python, Pygame, OpenCV.",
+          imageAlt: "Captura del proyecto Simulador de tiro",
+        },
+        {
+          name: "ObraPlan",
+          description:
+            "Aplicación de presupuestos y planificación de obras para importar reportes y generar estimaciones. Relevante para acelerar cotizaciones y organizar la ejecución. Stack: Nuxt 3 (Vue), Tailwind, MongoDB.",
+          imageAlt: "Captura del proyecto ObraPlan",
+        },
+        {
+          name: "Chinese-kart",
+          description:
+            "Juego 3D de carreras de karts con IA y física. Relevante como ejemplo de Panda3D/MVC y prototipo de gameplay. Stack: Python, Panda3D, NumPy.",
+          imageAlt: "Captura del proyecto Chinese-kart",
+        },
+        {
+          name: "Mechanical Engineer Portfolio",
+          description:
+            "Sitio de portafolio para mostrar trabajos, experiencia y contacto. Relevante como web personal lista para producción. Stack: Next.js, TypeScript, Tailwind.",
+          imageAlt: "Captura del proyecto Mechanical Engineer Portfolio",
+        },
+        {
+          name: "CampoBasicoRPG",
+          description:
+            "Proyecto base de RPG para construir sistemas centrales y un loop simple. Relevante como fundación para extender mecánicas y progresión. Stack: (agregar al sincronizar el repo localmente).",
+          imageAlt: "Captura del proyecto CampoBasicoRPG",
+        },
+        {
+          name: "Stock-price-tracker",
+          description:
+            "Rastreador de precios para monitorear tickers y notificar usuarios. Relevante por jobs programados y consumo de datos en web. Stack: Django, Celery, Redis.",
+          imageAlt: "Captura del proyecto Stock-price-tracker",
+        },
+        {
+          name: "Tutor Mundi Challenge",
+          description:
+            "Proyecto de desafío técnico enfocado en entregar una UI pulida y responsive. Relevante como muestra de entrega rápida y fundamentos. Stack: (agregar al sincronizar el repo localmente).",
+          imageAlt: "Captura del proyecto Tutor Mundi Challenge",
+        },
       ]
     }
   },

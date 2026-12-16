@@ -1,89 +1,55 @@
 "use client";
 
-import Image from "next/image";
-import { Button } from "~/components/ui/button";
+import { ArrowDown, Download } from "lucide-react";
 import { useLanguage } from "~/contexts/LanguageContext";
 import { Analytics } from "~/lib/analytics";
-import { useEffect, useState } from "react";
+import { Sculpture } from "./Sculpture";
 
 export function HeroSection() {
-  const { translations, language } = useLanguage();
-  const [currentSubtitleIndex, setCurrentSubtitleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const currentSubtitle = translations.hero.subtitles[currentSubtitleIndex];
-    const typingSpeed = 100;
-    const deletingSpeed = 20;
-    const pauseTime = 3000;
-
-    if (!isDeleting && displayText === currentSubtitle) {
-      setTimeout(() => setIsDeleting(true), pauseTime);
-      return;
-    }
-
-    if (isDeleting && displayText === "") {
-      setIsDeleting(false);
-      setCurrentSubtitleIndex((prev) => (prev + 1) % translations.hero.subtitles.length);
-      return;
-    }
-
-    const timeout = setTimeout(() => {
-      if (isDeleting) {
-        setDisplayText(prev => prev.slice(0, -1));
-      } else {
-        setDisplayText(currentSubtitle?.slice(0, displayText.length + 1) ?? "");
-      }
-    }, isDeleting ? deletingSpeed : typingSpeed);
-
-    return () => clearTimeout(timeout);
-  }, [displayText, currentSubtitleIndex, isDeleting, translations.hero.subtitles, mounted]);
-
+  const { translations: t, language } = useLanguage();
   return (
-    <section id="home" className="w-full">
-      <div className="flex flex-col items-start text-left max-w-4xl mx-auto w-full">
-        <h1 className="text-3xl md:text-5xl font-bold mb-4">{translations.hero.title}</h1>
-        <p className="text-xl md:text-2xl font-semibold text-primary relative mb-6">
-          {mounted ? displayText : translations.hero.subtitles[0]}
-          <span className="animate-blink ml-1">|</span>
+    <section
+      id="home"
+      tabIndex={-1}
+      className="grid min-h-[calc(100svh-var(--header-height))] items-center gap-8 py-10 md:grid-cols-[1.05fr_1fr] md:gap-2 md:py-16"
+    >
+      <div>
+        <p className="caption flex items-center gap-3">
+          <span className="size-2 rounded-full bg-current ring-4 ring-[var(--halo)]" />
+          {t.hero.description}
         </p>
-        <p className="text-muted-foreground mb-6">
-          {translations.hero.description.split('TutorMundi').map((part, index) => {
-            if (index === 0) return part;
-            return (
-              <span key={index}>
-                <a 
-                  href="https://tutormundi.com/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="underline decoration-1 cursor-pointer text-muted-foreground hover:text-muted-foreground"
-                  onClick={() => Analytics.track('company button clicked')}
-                >
-                  TutorMundi
-                </a>
-                {part}
-              </span>
-            );
-          })}
+        <h1 className="my-6 text-[clamp(3.5rem,16vw,6rem)] font-medium leading-[.92] tracking-[-.075em] md:text-[clamp(4rem,8.2vw,7rem)]">
+          {t.hero.title.split(" ")[0]}
+          <br />
+          {t.hero.title.split(" ")[1]}
+          <span className="text-[var(--ink)]">.</span>
+        </h1>
+        <p className="max-w-[26rem] text-base leading-relaxed text-muted-foreground lg:text-xl lg:leading-relaxed">
+          {t.hero.intro}
         </p>
-        
-        <Button size="lg" asChild>
-          <a 
-            href={`/cv-${language}.pdf`} 
-            download={`cv-${language}.pdf`}
-            onClick={() => Analytics.track('cv button clicked')}
+        <div className="mt-8 flex flex-wrap items-center gap-5">
+          <a
+            href="#projects"
+            onClick={() =>
+              Analytics.trackWithLabel("ui:hero:click", "projects")
+            }
+            className="flex items-center gap-4 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
           >
-            {translations.hero.downloadCV}
+            {t.hero.viewProjects}
+            <ArrowDown size={17} />
           </a>
-        </Button>
+          <a
+            href={`/cv-${language}.pdf`}
+            download
+            onClick={() => Analytics.track("cv button clicked")}
+            className="flex items-center gap-2 py-3 text-sm font-medium hover:underline"
+          >
+            {t.hero.downloadCV}
+            <Download size={16} />
+          </a>
+        </div>
       </div>
+      <Sculpture />
     </section>
   );
 }

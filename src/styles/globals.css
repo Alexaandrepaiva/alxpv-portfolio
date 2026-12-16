@@ -1,61 +1,65 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 20 14.3% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 20 14.3% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 14.3% 4.1%;
-    --primary: 24 9.8% 10%;
-    --primary-foreground: 60 9.1% 97.8%;
-    --secondary: 60 4.8% 95.9%;
-    --secondary-foreground: 24 9.8% 10%;
-    --muted: 60 4.8% 95.9%;
-    --muted-foreground: 25 5.3% 44.7%;
-    --accent: 60 4.8% 95.9%;
-    --accent-foreground: 24 9.8% 10%;
+    --ink: #000000;
+    --halo: #00000020;
+    --background: 50 28% 95%;
+    --foreground: 0 0% 0%;
+    --card: 50 28% 95%;
+    --card-foreground: 0 0% 0%;
+    --popover: 50 28% 95%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 96%;
+    --secondary: 0 0% 90%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 35%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 0%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 20 5.9% 90%;
-    --input: 20 5.9% 90%;
-    --ring: 20 14.3% 4.1%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 0 0% 82%;
+    --input: 0 0% 82%;
+    --ring: 0 0% 0%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --radius: 0.5rem}
+    --radius: 0.5rem;
+  }
   .dark {
-    --background: 180 4% 10%;
-    --foreground: 60 9.1% 97.8%;
-    --card: 180 4% 10%;
-    --card-foreground: 60 9.1% 97.8%;
-    --popover: 180 4% 10%;
-    --popover-foreground: 60 9.1% 97.8%;
-    --primary: 60 9.1% 97.8%;
-    --primary-foreground: 24 9.8% 10%;
-    --secondary: 12 6.5% 15.1%;
-    --secondary-foreground: 60 9.1% 97.8%;
-    --muted: 12 6.5% 15.1%;
-    --muted-foreground: 24 5.4% 63.9%;
-    --accent: 12 6.5% 15.1%;
-    --accent-foreground: 60 9.1% 97.8%;
+    --ink: #dedede;
+    --halo: #dedede20;
+    --background: 0 0% 3%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 13%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 0 0% 13%;
+    --accent-foreground: 0 0% 96%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 240 5% 65%;
-    --input: 12 6.5% 15.1%;
-    --ring: 24 5.7% 82.9%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 0 0% 19%;
+    --input: 0 0% 13%;
+    --ring: 0 0% 83%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%}
+    --chart-5: 340 75% 55%;
+  }
 }
 
 @layer base {
@@ -68,15 +72,94 @@
 }
 
 @layer components {
-  .theme-toggle-icon {
-    @apply transition-transform duration-500;
+  .caption {
+    @apply font-mono text-[11px] uppercase tracking-[0.12em];
+    color: var(--ink);
   }
-  
-  .theme-toggle-icon.sun {
-    @apply rotate-0;
+  .page-title {
+    @apply mb-8 text-4xl font-medium tracking-[-0.055em] sm:text-5xl lg:text-6xl;
   }
-  
-  .theme-toggle-icon.moon {
-    @apply rotate-180;
+}
+
+header nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+}
+header nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+html {
+  --header-height: 121px;
+  scroll-padding-top: var(--header-height);
+}
+@media (min-width: 768px) {
+  html {
+    --header-height: 137px;
+  }
+}
+@media (min-width: 1024px) {
+  html {
+    --header-height: 85px;
+  }
+}
+.chapter {
+  @apply relative mx-auto w-full max-w-5xl pb-12 md:pb-24;
+  --arrival: 1;
+}
+.horizon {
+  @apply block h-20 w-full text-muted-foreground md:h-28;
+  opacity: 0.42;
+}
+.horizon g {
+  transform-origin: center;
+  transform: scaleY(0.12);
+}
+.chapter p.caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chapter p.caption::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px var(--halo);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  header nav a::after {
+    transition: transform 300ms ease;
+  }
+  .horizon g {
+    transform: scaleY(calc(1 - 0.88 * var(--arrival)));
+  }
+  .chapter p.caption::before {
+    position: relative;
+    left: calc(94% * (1 - var(--arrival)) * (1 - var(--arrival)));
+    transform: translateY(
+        calc((var(--arrival) - 1) * (clamp(40px, 6vw, 56px) + 8px))
+      )
+      scale(calc(2 - var(--arrival)));
+  }
+  .chapter .page-title {
+    opacity: clamp(0, calc(var(--arrival) * 1.7), 1);
+    transform: translateY(calc((1 - var(--arrival)) * 32px));
+  }
+  .chapter .page-title + div {
+    opacity: clamp(0, calc(var(--arrival) * 1.6 - 0.32), 1);
+    transform: translateY(calc((1 - var(--arrival)) * 44px));
+  }
+  .chapter .page-title + div:focus-within {
+    opacity: 1;
   }
 }

@@ -8,7 +8,7 @@ export default {
   	extend: {
   		fontFamily: {
   			sans: [
-  				'Montserrat',
+          'var(--font-geist-sans)',
                     ...fontFamily.sans
                 ]
   		},
