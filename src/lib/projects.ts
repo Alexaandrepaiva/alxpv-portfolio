@@ -5,6 +5,7 @@ export type ProjectLink = {
 
 export type Project = {
   imageSrc: string;
+  caseStudySlug?: string;
   githubUrl?: string;
   liveUrl?: string;
   isPublic?: boolean;
@@ -15,14 +16,14 @@ export const projects: readonly Project[] = [
   {
     imageSrc: "/projects/simulador-de-tiro.png",
     githubUrl: "https://github.com/Alexaandrepaiva/simulador-ipt",
-    isPublic: true,
+    isPublic: false,
     techStack: ["Python", "Pygame", "OpenCV", "NumPy", "PyInstaller"],
   },
   {
     imageSrc: "/projects/obraplan.png",
     githubUrl: "https://github.com/Alexaandrepaiva/obraplan",
     liveUrl: "https://obraplan.vercel.app/",
-    isPublic: true,
+    isPublic: false,
     techStack: ["Nuxt 3", "Vue", "Tailwind CSS", "MongoDB", "Pinia"],
   },
   {
@@ -36,7 +37,13 @@ export const projects: readonly Project[] = [
     githubUrl: "https://github.com/Alexaandrepaiva/camila-portifolio",
     liveUrl: "https://camilacardipifano.vercel.app/",
     isPublic: true,
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Drizzle ORM", "Postgres"],
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Drizzle ORM",
+      "Postgres",
+    ],
   },
   {
     imageSrc: "/projects/campo-basico-rpg.svg",

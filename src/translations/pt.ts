@@ -1,38 +1,63 @@
 export const pt = {
   footer: {
-    rights: "Todos os direitos reservados a Alexandre Paiva"
+    rights: "Todos os direitos reservados a Alexandre Paiva",
+  },
+  blog: {
+    title: "Pensando em voz alta",
+    open: "Mais ideias para levar adiante",
+    all: "Todos os artigos",
+    search: "Buscar por título, assunto ou resumo",
+    from: "De",
+    to: "Até",
+    clear: "Limpar filtros",
+    noResults: "Nenhum artigo encontrado.",
+    invalid: "A data inicial deve vir antes da final ou ser igual a ela.",
+    previous: "Anterior",
+    next: "Próxima",
+    page: "Página",
+    of: "de",
+    empty: "Ainda não há artigos publicados.",
+    subtitle:
+      "Hipóteses sobre agentes de IA, as ferramentas que eles usam e o que faz alguém confiar em um produto financeiro.",
+    minutes: "min de leitura",
+    copy: "Copiar link do artigo",
+    copied: "Link copiado",
+    manual: "Selecione o link para copiar",
   },
   navbar: {
+    blog: "Notas soltas",
     home: "Início",
     about: "Minha história",
-    experience: "Rastros de impacto",
+    experience: "Minha trajetória",
     education: "Trilha acadêmica",
-    projects: "Ideias em código"
+    projects: "Ideias em código",
   },
   theme: {
     toggle: "Alternar tema",
     dark: "Tema escuro",
-    light: "Tema claro"
+    light: "Tema claro",
   },
   stats: {
     yearsOfExperience: "Anos de Experiência",
-    projectsCompleted: "Projetos Concluídos"
+    projectsCompleted: "Projetos Concluídos",
   },
   hero: {
-    viewProjects: "Ver projetos",
-    intro: "Crio produtos digitais que integram agentes de IA ao trabalho do dia a dia.",
+    intro: "Construindo produtos para um mundo de agentes de IA.",
     play: "Reproduzir animação",
     pause: "Pausar animação",
     language: "Idioma",
     title: "Alexandre Paiva",
-    subtitles: ["Transformando Visão em Realidade", "Engenheiro de Computação", "Agentic Product Engineer", "Desenvolvedor de Software", "Entusiasta de Inteligência Artificial", "Jogador de Tênis", "Aspirante a Sommelier"],
     description: "Agentic Product Engineer",
-    downloadCV: "Baixar CV"
+    downloadCV: "Baixar CV",
+    detail:
+      "Sou engenheiro de computação e já liderei times de produto. Hoje trabalho com Agent Experience (AX). Estudo como agentes de IA entendem o que queremos e quando devem nos devolver o controle.",
+    read: "Explorar minhas ideias",
+    building: "Ver o que estou criando",
   },
   languages: {
     en: "Inglês",
     es: "Espanhol",
-    pt: "Português"
+    pt: "Português",
   },
   social: {
     linkedin: "LinkedIn",
@@ -42,12 +67,12 @@ export const pt = {
       email: "Envie sua proposta de trabalho",
       linkedin: "Certificações, projetos e rede profissional",
       github: "Atividades de código e repositórios de projetos pessoais",
-      twitter: "Inspirações de tecnologia e finanças"
-    }
+      twitter: "Inspirações de tecnologia e finanças",
+    },
   },
   sections: {
     experience: {
-      title: "Registros de Impacto",
+      title: "O que aprendi fazendo",
       items: [
         {
           role: "Head of Product",
@@ -55,7 +80,8 @@ export const pt = {
           startDate: "Outubro 2025",
           endDate: "Fevereiro 2026",
           duration: "5 meses",
-          summary: "Liderou a visão de produto e a estratégia de crescimento de uma plataforma EdTech que conecta estudantes e tutores. Foco em reestruturação de qualidade para transformar a experiência do usuário em vantagem competitiva, mantendo excelência operacional e satisfação em larga escala. Aumentou o CSAT em 16%, reduziu contas críticas em 88,8% e consolidou nota 4,9★ nas lojas com mais de 500 mil downloads."
+          summary:
+            "Liderei a estratégia de produto e crescimento da plataforma que conecta alunos e tutores. Com a revisão da qualidade do atendimento, o CSAT subiu 16% e as contas críticas caíram 88,8%. Os apps chegaram a 4,9★ na App Store e no Google Play, com mais de 500 mil downloads.",
         },
         {
           role: "Product Manager",
@@ -63,7 +89,8 @@ export const pt = {
           startDate: "Abril 2024",
           endDate: "Setembro 2025",
           duration: "1 ano e 6 meses",
-          summary: "Orquestrou o roadmap do conceito ao lançamento, com foco em integração de IA e funcionalidades de alto engajamento. Liderou o lançamento do Corretor de Redação com IA com OCR de escrita manual e feedback instantâneo no estilo ENEM, lançou a funcionalidade de chamada de voz ao vivo que se tornou o canal de interação de maior valor da plataforma, e otimizou os algoritmos de correção de dúvidas e redações com base em pesquisa com usuários e métricas de uso."
+          summary:
+            "Liderei o lançamento do corretor de redação com IA, que lê textos manuscritos com OCR e devolve comentários imediatos pelos critérios do ENEM. Lancei também as chamadas de voz, que se tornaram o canal de interação de maior valor da plataforma. Entrevistas e dados de uso orientaram os ajustes nos algoritmos de dúvidas e redações.",
         },
         {
           role: "Desenvolvedor de Software Júnior",
@@ -71,23 +98,17 @@ export const pt = {
           startDate: "Abril 2024",
           endDate: "Setembro 2025",
           duration: "1 ano e 6 meses",
-          summary: "Assumiu responsabilidades ampliadas no ciclo de desenvolvimento, com atuação em backend e arquitetura usando Meteor.js e MongoDB, conectando requisitos de produto à execução técnica. Construiu a infraestrutura de chamadas de voz que suportou mais de 20 mil horas de sessões nos primeiros seis meses, arquitetou o 'Teco', IA da TutorMundi, responsável por 85% das sessões de tutoria no primeiro semestre de 2025, e escalou a arquitetura para mais de 500 mil sessões sem degradação de performance."
+          summary:
+            "Construí a infraestrutura que sustentou mais de 20 mil horas de chamadas em seis meses. Projetei o Teco, IA presente em 85% das tutorias no primeiro semestre de 2025, e ampliei o backend em Meteor.js e MongoDB para mais de 500 mil sessões sem perda de desempenho.",
         },
         {
-          role: "Estagiário de Desenvolvedor de Software",
+          role: "Estagiário em Desenvolvimento de Software",
           company: "TutorMundi",
           startDate: "Abril 2023",
           endDate: "Março 2024",
           duration: "1 ano",
-          summary: "Treinado nas principais tecnologias e ferramentas da empresa, incluindo Meteor.js, Node.js e NoSQL (MongoDB), bem como plataformas de design (Figma) e análise de dados (Amplitude, Metabase). Participei ativamente do ciclo completo de desenvolvimento, desde o fornecimento de suporte e correção de bugs em produção até a manutenção de código e implementação de novas funcionalidades da plataforma, sempre focando em entregar código robusto, escalável e de alta qualidade alinhado com os padrões da empresa."
-        },
-        {
-          role: "Desenvolvedor de Software",
-          company: "CIAvEx",
-          startDate: "Agosto 2024",
-          endDate: "Dezembro 2024",
-          duration: "5 meses",
-          summary: "Desenvolvi um simulador desktop baseado em Python para equipamentos de radionavegação e comunicação de helicópteros, onde implementei modelos matemáticos para propagação de sinais de rádio e algoritmos de navegação, criei uma interface amigável permitindo que instrutores criassem vários cenários de treinamento enquanto colaborei com especialistas em aviação para garantir a precisão e eficácia educacional do simulador."
+          summary:
+            "No suporte, vi de perto onde os alunos travavam. Passei de correções em produção à entrega de novas funcionalidades, combinando Meteor.js, Node.js e MongoDB com Figma, Amplitude e Metabase.",
         },
         {
           role: "CEO",
@@ -95,7 +116,8 @@ export const pt = {
           startDate: "Janeiro 2023",
           endDate: "Dezembro 2023",
           duration: "1 ano",
-          summary: "Responsável por definir a direção estratégica e gerenciar o conselho executivo. Minha liderança focou em garantir crescimento sustentável, coesão interna e alinhar todas as operações com a visão de longo prazo da organização, representando a empresa dentro do ecossistema de empresa júnior e com parceiros institucionais."
+          summary:
+            "Liderei a diretoria executiva, defini prioridades entre as equipes e representei a empresa junto a parceiros institucionais e outras empresas juniores.",
         },
         {
           role: "Chefe de Engenharia de Software",
@@ -103,7 +125,8 @@ export const pt = {
           startDate: "Agosto 2022",
           endDate: "Dezembro 2022",
           duration: "5 meses",
-          summary: "Responsável por gerenciar o grupo de Desenvolvimento de Software, liderando todo o ciclo de vida do projeto desde a prospecção de novos negócios e avaliação técnica até a entrega final da solução. Focado em criar propostas comerciais, definir escopo do projeto, cronogramas e custos, e coordenar equipes de desenvolvimento para garantir excelência técnica e alinhamento estratégico com os objetivos do cliente."
+          summary:
+            "Liderei a equipe de software da primeira conversa com o cliente à entrega. Traduzi restrições técnicas em escopo, custos e prazos e coordenei as equipes de desenvolvimento.",
         },
         {
           role: "Consultor de Desenvolvimento de Software",
@@ -111,12 +134,34 @@ export const pt = {
           startDate: "Janeiro 2022",
           endDate: "Julho 2022",
           duration: "7 meses",
-          summary: "Desenvolvi soluções web para clientes externos, participando de todo o ciclo de vida do projeto, desde a coleta de requisitos e comunicação direta com o cliente até a implementação e rastreamento de resultados. Stack utilizada: JavaScript, React, React-Native, TypeScript, Next.js, Node.js e Firebase."
-        }
-      ]
+          summary:
+            "Trabalhei com clientes na definição de requisitos, na entrega de soluções web e mobile e no acompanhamento de resultados com JavaScript, TypeScript, React, React Native, Next.js, Node.js e Firebase.",
+        },
+      ],
+      progression:
+        "Em dois anos e meio, passei de estagiário a Head of Product. Ao construir a infraestrutura de voz e liderar o lançamento das chamadas, assumi responsabilidade tanto pelo serviço quanto pela experiência dos alunos.",
+      current: {
+        company: "Teller",
+        role: "Founding Product Engineer",
+        period: "Março de 2026 — Presente",
+        title: "Construindo o que vem depois",
+        story: [
+          "Depois de desenvolver software e liderar produtos, quis participar das primeiras decisões de um produto novo. Entrei na Teller para investigar o que as pessoas estão dispostas a delegar a um agente de IA quando o dinheiro é delas.",
+          "Como Founding Product Engineer, participo da estratégia de produto e desenvolvo os recursos que permitem aos agentes interpretar dados financeiros e agir em nome de alguém. Decidir quando o agente deve fazer uma pergunta é tão importante quanto projetar as ferramentas que ele pode usar.",
+        ],
+        link: "Conheça o que estamos criando",
+        domains: [
+          "Agent Experience (AX)",
+          "Agentic AI",
+          "Product Engineering",
+          "MCP",
+          "Open Finance",
+          "Agentic Finance",
+        ],
+      },
     },
     education: {
-      title: "Passos Acadêmicos",
+      title: "Onde tudo começou",
       items: [
         {
           degree: "Bacharelado em Engenharia da Computação",
@@ -124,84 +169,100 @@ export const pt = {
           startDate: "2021",
           endDate: "2025",
           duration: "5 anos",
-          summary: "Instituição pública de engenharia mais bem classificada do Brasil de acordo com o ENADE. Currículo incluiu: Algoritmos Avançados, Álgebra Linear, Métodos Numéricos, Cálculo, Probabilidade e Estatística, Fundamentos de Aprendizado de Máquina."
+          summary:
+            "Algoritmos, álgebra linear e métodos numéricos me ensinaram a explicitar hipóteses. Cálculo, probabilidade e estatística me deram ferramentas para testá-las em modelos de aprendizado de máquina.",
         },
         {
-          degree: "Ensino Médio Internacional",
+          degree: "Ensino médio na Guiana",
           institution: "Marian Academy (Guiana)",
           startDate: "2016",
-          endDate: "2018",
-          duration: "3 anos",
-          summary: "Completou o ensino médio no exterior com foco em matemática, ciências e física. Complementou a graduação com exames CAPE, obtendo a maior pontuação em Matemática Aplicada, Estatística e Física."
+          endDate: "2017",
+          duration: "2 anos",
+          summary:
+            "Estudei matemática e ciências na Guiana e obtive nota máxima em Matemática Aplicada, Estatística e Física nos exames CAPE.",
         },
         {
-          degree: "Ensino Médio Nacional",
+          degree: "Ensino médio brasileiro a distância",
           institution: "Colégio Militar de Manaus",
-          startDate: "2016",
-          endDate: "2018",
-          duration: "3 anos",
-          summary: "Enquanto morava no exterior, conseguiu se formar no ensino médio remotamente no Brasil."
-        }
-      ]
+          startDate: "2º semestre de 2015",
+          endDate: "2016",
+          duration: "1 ano e 6 meses",
+          summary:
+            "Depois de me mudar para a Guiana, concluí o ensino médio brasileiro a distância pelo Colégio Militar de Manaus. Em 2016, também estudei na Marian Academy.",
+        },
+        {
+          degree: "Ensino médio no Brasil",
+          institution: "Colégio Objetivo Alfa",
+          startDate: "2014",
+          endDate: "1º semestre de 2015",
+          duration: "1 ano e 6 meses",
+          summary:
+            "Comecei o ensino médio no Brasil, antes de me mudar para a Guiana.",
+        },
+      ],
     },
     projects: {
-      title: "Desenvolvidos e Entregues",
+      title: "Do esboço ao produto",
       actions: {
         viewApp: "Ver aplicação",
+        restricted: "Repositório privado",
+        readStudy: "Ler estudo de caso",
         viewCode: "Ver código",
       },
       items: [
         {
           name: "Simulador de tiro",
           description:
-            "Simulador de tiro para treinar mira e timing com pontuação simples. Relevante como experimento de mecânicas de jogo e visão computacional. Stack: Python, Pygame, OpenCV.",
+            "Um experimento de visão computacional que conecta a câmera ao ciclo de um jogo. O desafio foi sincronizar a resposta visual com a pontuação.",
           imageAlt: "Screenshot do projeto Simulador de tiro",
         },
         {
           name: "ObraPlan",
           description:
-            "Aplicação de orçamento e planejamento de obras para importar relatórios e gerar estimativas. Relevante para acelerar cotações e organizar a execução. Stack: Nuxt 3 (Vue), Tailwind, MongoDB.",
+            "Orçar uma obra costuma começar pela redigitação de um relatório. O ObraPlan importa esses dados e os transforma em um orçamento para planejar a execução.",
           imageAlt: "Screenshot do projeto ObraPlan",
         },
         {
           name: "Chinese-kart",
           description:
-            "Jogo 3D de corrida de kart com IA e física. Relevante como exemplo de Panda3D/MVC e protótipo de gameplay. Stack: Python, Panda3D, NumPy.",
+            "Uma corrida de kart reúne física, adversários com IA e renderização no mesmo ciclo. Usei MVC para separar a simulação da cena em Panda3D.",
           imageAlt: "Screenshot do projeto Chinese-kart",
         },
         {
           name: "Mechanical Engineer Portfolio",
           description:
-            "Site de portfólio para apresentar trabalhos, experiência e contato. Relevante como website pessoal pronto para produção. Stack: Next.js, TypeScript, Tailwind.",
+            "Uma engenheira precisava reunir seu trabalho e facilitar o contato. O site conecta projetos, experiência e canais de conversa em um percurso que se adapta à tela.",
           imageAlt: "Screenshot do projeto Mechanical Engineer Portfolio",
         },
         {
           name: "CampoBasicoRPG",
           description:
-            "Projeto base de RPG para construir sistemas centrais e um loop simples. Relevante como fundação para evoluir mecânicas e progressão. Stack: (adicionar após sincronizar o repo localmente).",
+            "Usei um RPG pequeno para investigar como um ciclo simples de escolhas e respostas do jogo poderia abrir espaço para sistemas de progressão mais elaborados.",
           imageAlt: "Screenshot do projeto CampoBasicoRPG",
         },
         {
           name: "Stock-price-tracker",
           description:
-            "Rastreador de preços para acompanhar tickers e notificar usuários. Relevante por jobs agendados e coleta de dados em um web app. Stack: Django, Celery, Redis.",
+            "Acompanhar cotações não deveria exigir uma aba aberta. Celery e Redis cuidam das consultas periódicas em segundo plano enquanto o Django organiza os ativos e os alertas.",
           imageAlt: "Screenshot do projeto Stock-price-tracker",
         },
         {
           name: "Tutor Mundi Challenge",
           description:
-            "Projeto de desafio técnico focado em entregar uma UI polida e responsiva. Relevante como vitrine de entrega rápida e fundamentos. Stack: (adicionar após sincronizar o repo localmente).",
+            "Um desafio de front-end sobre como manter a interface utilizável em telas diferentes. Concentrei o trabalho na adaptação do layout e da hierarquia visual a espaços menores.",
           imageAlt: "Screenshot do projeto Tutor Mundi Challenge",
         },
-      ]
-    }
+      ],
+      subtitle: "Onde a curiosidade ganha forma.",
+    },
   },
   about: {
-    title: "Quem sou eu?",
+    title: "Além do currículo",
     paragraphs: [
-      "Engenheiro da Computação especializado em transformar visão estratégica em produtos tecnológicos escaláveis que entregam impacto mensurável.",
-      "Planejei e desenvolvi funcionalidades de alto impacto incluindo sistemas de tutoria por voz ao vivo e plataformas com IA e capacidades de OCR de escrita manual em empresa de edTech, transformando conceitos ambiciosos em soluções prontas para produção.",
-      "Minha expertise abrange gestão de produtos e desenvolvimento full-stack, permitindo conectar visão estratégica com execução técnica através de análise de dados, pesquisa de usuários e tecnologias web modernas (React, Node.js, Next.js, integração com IA).",
-    ]
-  }
-}
+      "Gosto de desmontar um problema até conseguir explicar como cada peça funciona. A parte difícil é decidir quais peças vale a pena montar de novo.",
+      "Na Engenharia da Computação do Instituto Militar de Engenharia (IME), aprendi a dividir problemas complexos em hipóteses que eu pudesse testar. Programar me deu um jeito de testá-las com pessoas.",
+      "Na TutorMundi, trabalhei dos dois lados de uma chamada de voz. Construí a infraestrutura e ajudei a decidir quando uma conversa ensinaria mais que uma resposta escrita. É isso que me atrai em empreender. Uma decisão muda o código, o custo da operação e a experiência de quem usa o produto.",
+      "Hoje me interessa o que acontece quando alguém delega uma decisão a um agente. De quanto contexto ele precisa? Quais escolhas devem continuar nas mãos da pessoa?",
+    ],
+  },
+};

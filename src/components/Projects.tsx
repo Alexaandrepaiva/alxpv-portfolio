@@ -1,12 +1,14 @@
 "use client";
 
+import Link from "next/link";
+import { LockKeyhole } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { useLanguage } from "~/contexts/LanguageContext";
 import { Analytics } from "~/lib/analytics";
 import { projects } from "~/lib/projects";
 
 export function Projects() {
-  const { translations } = useLanguage();
+  const { translations, language } = useLanguage();
   const projectTexts = translations.sections.projects.items;
 
   return (
@@ -21,9 +23,10 @@ export function Projects() {
             key={`${project.githubUrl ?? project.liveUrl ?? index}`}
             className="grid gap-4 border-t py-8 md:grid-cols-[12%_1fr] md:gap-10"
           >
-            <span className="caption">P / 0{index + 1}</span>
+            <span className="caption">
+              P / {String(index + 1).padStart(2, "0")}
+            </span>
             <div className="space-y-5">
-              {" "}
               <div className="space-y-2">
                 <h3 className="text-3xl font-medium leading-tight tracking-tight text-foreground">
                   {text.name}
@@ -56,7 +59,22 @@ export function Projects() {
                   </Button>
                 ) : null}
 
-                {project.githubUrl && project.isPublic !== false ? (
+                {project.caseStudySlug && (
+                  <Button className="rounded-full" asChild>
+                    <Link
+                      href={`/${language}/blog/${project.caseStudySlug}`}
+                      onClick={() =>
+                        Analytics.trackWithLabel(
+                          "ui:projects:case_study",
+                          text.name,
+                        )
+                      }
+                    >
+                      {translations.sections.projects.actions.readStudy}
+                    </Link>
+                  </Button>
+                )}
+                {project.githubUrl ? (
                   <Button className="rounded-full" variant="outline" asChild>
                     <a
                       href={project.githubUrl}
@@ -69,7 +87,14 @@ export function Projects() {
                         )
                       }
                     >
-                      {translations.sections.projects.actions.viewCode}
+                      {project.isPublic === false ? (
+                        <>
+                          <LockKeyhole aria-hidden size={14} />
+                          {translations.sections.projects.actions.restricted}
+                        </>
+                      ) : (
+                        translations.sections.projects.actions.viewCode
+                      )}
                     </a>
                   </Button>
                 ) : null}

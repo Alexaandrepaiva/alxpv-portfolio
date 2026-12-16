@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "~/contexts/LanguageContext";
 import { Analytics } from "~/lib/analytics";
 import { Sculpture } from "./Sculpture";
 
 export function HeroSection() {
-  const { translations: t, language } = useLanguage();
+  const { translations: t } = useLanguage();
   return (
     <section
       id="home"
@@ -24,28 +24,30 @@ export function HeroSection() {
           {t.hero.title.split(" ")[1]}
           <span className="text-[var(--ink)]">.</span>
         </h1>
-        <p className="max-w-[26rem] text-base leading-relaxed text-muted-foreground lg:text-xl lg:leading-relaxed">
+        <p className="text-balance text-xl font-medium tracking-tight lg:text-2xl">
           {t.hero.intro}
+        </p>
+        <p className="mt-4 max-w-lg text-base leading-7 text-muted-foreground">
+          {t.hero.detail}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-5">
           <a
-            href="#projects"
-            onClick={() =>
-              Analytics.trackWithLabel("ui:hero:click", "projects")
-            }
+            href="#blog"
+            onClick={() => Analytics.trackWithLabel("ui:hero:click", "blog")}
             className="flex items-center gap-4 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
           >
-            {t.hero.viewProjects}
+            {t.hero.read}
             <ArrowDown size={17} />
           </a>
           <a
-            href={`/cv-${language}.pdf`}
-            download
-            onClick={() => Analytics.track("cv button clicked")}
+            href="https://useteller.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => Analytics.trackWithLabel("ui:teller:click", "hero")}
             className="flex items-center gap-2 py-3 text-sm font-medium hover:underline"
           >
-            {t.hero.downloadCV}
-            <Download size={16} />
+            {t.hero.building}
+            <ArrowUpRight size={16} />
           </a>
         </div>
       </div>

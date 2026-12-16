@@ -1,3 +1,5 @@
+import { BlogSection } from "~/components/Blog";
+import { listArticles } from "~/lib/blog";
 import { HeroSection } from "~/components/HeroSection";
 import { AboutSection } from "~/components/AboutSection";
 import { ExperienceSection } from "~/components/ExperienceSection";
@@ -35,17 +37,21 @@ export default function HomePage() {
         <Horizon />
         <AboutSection />
       </section>
+      <section id="blog" tabIndex={-1} className="chapter">
+        <Horizon />
+        <BlogSection posts={listArticles(3)} />
+      </section>
       <section id="experience" tabIndex={-1} className="chapter">
         <Horizon />
         <ExperienceSection />
       </section>
-      <section id="education" tabIndex={-1} className="chapter">
-        <Horizon />
-        <EducationSection />
-      </section>
       <section id="projects" tabIndex={-1} className="chapter">
         <Horizon />
         <ProjectsSection />
+      </section>
+      <section id="education" tabIndex={-1} className="chapter">
+        <Horizon />
+        <EducationSection />
       </section>
     </>
   );

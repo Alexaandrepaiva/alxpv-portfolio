@@ -6,9 +6,24 @@ import "./env.js";
 
 /** @type {import("next").NextConfig} */
 const config = {
+  async redirects() {
+    return [
+      { source: "/", destination: "/en", permanent: false },
+      {
+        source: "/blog/:path*",
+        destination: "/en/blog/:path*",
+        permanent: false,
+      },
+      {
+        source: "/:section(about|experience|projects|education)",
+        destination: "/en/:section",
+        permanent: false,
+      },
+    ];
+  },
   images: {
-    domains: ['xudeeen93p.ufs.sh']
-  }
+    domains: ["xudeeen93p.ufs.sh"],
+  },
 };
 
 export default config;
