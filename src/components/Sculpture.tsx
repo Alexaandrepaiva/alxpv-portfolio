@@ -16,6 +16,7 @@ export function Sculpture() {
     const context = el?.getContext("2d");
     if (!el || !context) return;
     const ctx = context;
+    const canvasElement = el;
     let disposed = false;
     let cleanup = () => {};
     void import("three")
@@ -35,7 +36,23 @@ export function Sculpture() {
           ty = 0;
         const reduced = matchMedia("(prefers-reduced-motion: reduce)");
         function draw() {
-          const time = phase.current;
+          const bounds = canvasElement.getBoundingClientRect();
+          const distance = Math.max(
+            0,
+            window.scrollY -
+              Math.max(0, bounds.bottom + window.scrollY - innerHeight),
+          );
+          const travel =
+            paused || reduced.matches
+              ? 0
+              : Math.min(1, distance / Math.max(1, bounds.height * 0.88));
+          const time = phase.current + travel * 1.6;
+          camera.zoom = 1 + travel * 0.85;
+          camera.updateProjectionMatrix();
+          ctx.save();
+          ctx.translate(300, 300 + travel * 95);
+          ctx.scale(1 + travel * 0.55, 1 + travel * 0.55);
+          ctx.translate(-300, -300);
           const cx = 320 + x * 65 + Math.sin(time * 0.4) * 14;
           const cy = 204 + y * 50 + Math.cos(time * 0.6) * 10;
           ctx.fillStyle = surface;
@@ -72,8 +89,14 @@ export function Sculpture() {
             ctx.fillStyle = offset ? surface : ink;
             ctx.fill();
           }
-          camera.position.set(x, 1.45 + y * 0.4, 5);
-          camera.lookAt(0, 1, 0);
+          ctx.restore();
+          ctx.fillStyle = surface;
+          camera.position.set(
+            x + travel * 0.3,
+            1.45 + y * 0.4,
+            5 - travel * 0.65,
+          );
+          camera.lookAt(0, 1 + travel * 0.45, 0);
           camera.updateMatrixWorld();
           ctx.strokeStyle = ink;
           // Draw from the horizon forward so each ridge masks the one behind it.
@@ -109,10 +132,11 @@ export function Sculpture() {
           }
           frame = requestAnimationFrame(tick);
         }
+        let visible = true;
         function sync() {
           cancelAnimationFrame(frame);
           draw();
-          if (!paused && !reduced.matches && !document.hidden)
+          if (visible && !paused && !reduced.matches && !document.hidden)
             frame = requestAnimationFrame(tick);
         }
         function move(e: PointerEvent) {
@@ -121,17 +145,28 @@ export function Sculpture() {
             ty = (e.clientY / innerHeight - 0.5) * 0.5;
           }
         }
-        el.width = el.height = Math.min(
-          1200,
-          Math.ceil(el.clientWidth * devicePixelRatio),
-        );
-        ctx.scale(el.width / 600, el.width / 600);
+        const visibility = new IntersectionObserver(([entry]) => {
+          visible = !!entry?.isIntersecting;
+          sync();
+        });
+        visibility.observe(el);
+        const size = new ResizeObserver(() => {
+          el.width = el.height = Math.min(
+            1200,
+            Math.ceil(el.clientWidth * devicePixelRatio),
+          );
+          ctx.scale(el.width / 600, el.width / 600);
+          sync();
+        });
+        size.observe(el);
         sync();
         setReady(true);
         window.addEventListener("pointermove", move);
         document.addEventListener("visibilitychange", sync);
         reduced.addEventListener("change", sync);
         cleanup = () => {
+          visibility.disconnect();
+          size.disconnect();
           cancelAnimationFrame(frame);
           window.removeEventListener("pointermove", move);
           document.removeEventListener("visibilitychange", sync);

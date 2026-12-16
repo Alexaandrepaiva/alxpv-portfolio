@@ -1,6 +1,6 @@
 "use client";
-import Link from "next/link";
-import { ArrowUpRight, Download } from "lucide-react";
+
+import { ArrowDown, Download } from "lucide-react";
 import { useLanguage } from "~/contexts/LanguageContext";
 import { Analytics } from "~/lib/analytics";
 import { Sculpture } from "./Sculpture";
@@ -8,7 +8,11 @@ import { Sculpture } from "./Sculpture";
 export function HeroSection() {
   const { translations: t, language } = useLanguage();
   return (
-    <section className="grid items-center gap-8 py-10 md:grid-cols-[1.05fr_1fr] md:gap-2 md:py-16">
+    <section
+      id="home"
+      tabIndex={-1}
+      className="grid min-h-[calc(100svh-var(--header-height))] items-center gap-8 py-10 md:grid-cols-[1.05fr_1fr] md:gap-2 md:py-16"
+    >
       <div>
         <p className="caption flex items-center gap-3">
           <span className="size-2 rounded-full bg-current ring-4 ring-[var(--halo)]" />
@@ -24,16 +28,16 @@ export function HeroSection() {
           {t.hero.intro}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-5">
-          <Link
-            href="/projects"
+          <a
+            href="#projects"
             onClick={() =>
               Analytics.trackWithLabel("ui:hero:click", "projects")
             }
             className="flex items-center gap-4 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
           >
             {t.hero.viewProjects}
-            <ArrowUpRight size={17} />
-          </Link>
+            <ArrowDown size={17} />
+          </a>
           <a
             href={`/cv-${language}.pdf`}
             download

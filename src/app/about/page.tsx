@@ -1,9 +1,5 @@
-import { AboutSection } from "~/components/AboutSection";
+import { redirect } from "next/navigation";
 
 export default function AboutPage() {
-  return (
-    <div className="mx-auto w-full max-w-5xl py-12 md:py-20">
-      <AboutSection />
-    </div>
-  );
+  redirect("/#about");
 }

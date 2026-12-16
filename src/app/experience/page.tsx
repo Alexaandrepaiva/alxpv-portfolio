@@ -1,9 +1,5 @@
-import { ExperienceSection } from "~/components/ExperienceSection";
+import { redirect } from "next/navigation";
 
 export default function ExperiencePage() {
-  return (
-    <div className="mx-auto w-full max-w-5xl py-12 md:py-20">
-      <ExperienceSection />
-    </div>
-  );
+  redirect("/#experience");
 }

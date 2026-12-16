@@ -9,7 +9,7 @@ export function ExperienceSection() {
   return (
     <div className="w-full">
       <p className="caption mb-4">02 / {translations.navbar.experience}</p>
-      <h1 className="page-title">{translations.sections.experience.title}</h1>
+      <h2 className="page-title">{translations.sections.experience.title}</h2>
       <Experience />
     </div>
   );

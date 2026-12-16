@@ -25,9 +25,9 @@ export function Projects() {
             <div className="space-y-5">
               {" "}
               <div className="space-y-2">
-                <h2 className="text-3xl font-medium leading-tight tracking-tight text-foreground">
+                <h3 className="text-3xl font-medium leading-tight tracking-tight text-foreground">
                   {text.name}
-                </h2>
+                </h3>
                 <p className="leading-relaxed text-muted-foreground">
                   {text.description}
                 </p>

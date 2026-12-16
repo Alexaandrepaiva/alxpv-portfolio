@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+
 import { useLanguage } from "~/contexts/LanguageContext";
 import { LanguageSelector } from "./LanguageSelector";
 import { ThemeToggle } from "./ThemeToggle";
@@ -9,11 +9,63 @@ import { Analytics } from "~/lib/analytics";
 
 export function Navbar() {
   const { translations: t } = useLanguage();
-  const path = usePathname();
+  const header = useRef<HTMLElement>(null);
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const bar = header.current;
+    if (!bar) return;
+    const chapters = Array.from(
+      document.querySelectorAll<HTMLElement>("main > .chapter"),
+    );
+    const root = document.documentElement;
+    let frame = 0;
+    let edge = bar.offsetHeight;
+    function update() {
+      frame = 0;
+
+      const height = Math.max(1, window.innerHeight - edge);
+      const positions = chapters.map(
+        (section) => section.getBoundingClientRect().top - edge,
+      );
+      let current = "";
+      chapters.forEach((section, index) => {
+        const top = positions[index]!;
+        if (top <= height * 0.24) current = section.id;
+        const progress = Math.max(0, Math.min(1, (1 - top / height) / 0.68));
+        const value = progress.toFixed(3);
+        if (section.style.getPropertyValue("--arrival") !== value)
+          section.style.setProperty("--arrival", value);
+      });
+      setActive(current);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    const observer = new ResizeObserver(() => {
+      edge = bar.offsetHeight;
+      root.style.setProperty("--header-height", edge + "px");
+      schedule();
+    });
+    observer.observe(bar);
+    observer.observe(document.body);
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      root.style.removeProperty("--header-height");
+    };
+  }, []);
   return (
-    <header className="flex flex-wrap items-center justify-between border-b py-3 md:py-5">
-      <Link
-        href="/"
+    <header
+      ref={header}
+      className="sticky top-0 z-50 flex flex-wrap items-center justify-between border-b bg-background/95 py-3 backdrop-blur md:py-5"
+    >
+      <a
+        href="#home"
         aria-label={t.navbar.home}
         onClick={() => Analytics.track("logo clicked")}
         className="flex min-h-11 items-center"
@@ -34,14 +86,14 @@ export function Navbar() {
           className="hidden h-auto dark:block"
           priority
         />
-      </Link>
+      </a>
       <nav className="order-last mt-2 flex w-full justify-between lg:order-none lg:mt-0 lg:w-auto lg:gap-6 xl:gap-10">
         {(["about", "experience", "education", "projects"] as const).map(
           (key) => (
-            <Link
+            <a
               key={key}
-              href={"/" + key}
-              aria-current={path === "/" + key ? "page" : undefined}
+              href={"#" + key}
+              aria-current={active === key ? "location" : undefined}
               onClick={() =>
                 Analytics.trackWithLabel(key + " button clicked", "navbar")
               }
@@ -53,7 +105,7 @@ export function Navbar() {
                   {t.navbar[key].split(" ").at(-1)}
                 </span>
               </span>
-            </Link>
+            </a>
           ),
         )}
       </nav>

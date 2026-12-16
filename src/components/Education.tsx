@@ -14,9 +14,9 @@ export function Education() {
             <p className="text-muted-foreground">{entry.duration}</p>
           </div>
           <div>
-            <h2 className="text-2xl font-medium tracking-tight lg:text-3xl">
+            <h3 className="text-2xl font-medium tracking-tight lg:text-3xl">
               {entry.degree}
-            </h2>
+            </h3>
             <p className="mt-1 font-medium text-[var(--ink)]">
               {entry.institution}
             </p>

@@ -9,7 +9,7 @@ export function ProjectsSection() {
   return (
     <div className="w-full">
       <p className="caption mb-4">04 / {translations.navbar.projects}</p>
-      <h1 className="page-title">{translations.sections.projects.title}</h1>
+      <h2 className="page-title">{translations.sections.projects.title}</h2>
       <Projects />
     </div>
   );
