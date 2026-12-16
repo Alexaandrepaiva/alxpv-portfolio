@@ -2,7 +2,24 @@ export const en = {
   footer: {
     rights: "All rights reserved to Alexandre Paiva"
   },
+  blog: {
+    title: "Field notebook",
+    open: "Open the full notebook",
+    all: "All articles",
+    search: "Search by title, topic or summary",
+    from: "From",
+    to: "To",
+    clear: "Clear filters",
+    noResults: "No matching articles.",
+    invalid: "The start date must be on or before the end date.",
+    previous: "Previous",
+    next: "Next",
+    page: "Page",
+    of: "of",
+    empty: "No articles published yet.",
+  },
   navbar: {
+    blog: "Field notes",
     home: "Home",
     about: "My story",
     experience: "Impact trail",

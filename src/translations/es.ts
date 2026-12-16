@@ -2,7 +2,24 @@ export const es = {
   footer: {
     rights: "Todos los derechos reservados a Alexandre Paiva"
   },
+  blog: {
+    title: "Cuaderno de campo",
+    open: "Abrir el cuaderno completo",
+    all: "Todos los artículos",
+    search: "Buscar por título, tema o resumen",
+    from: "Desde",
+    to: "Hasta",
+    clear: "Borrar filtros",
+    noResults: "No se encontraron artículos.",
+    invalid: "La fecha inicial debe ser anterior o igual a la final.",
+    previous: "Anterior",
+    next: "Siguiente",
+    page: "Página",
+    of: "de",
+    empty: "Aún no hay artículos publicados.",
+  },
   navbar: {
+    blog: "Notas sueltas",
     home: "Inicio",
     about: "Mi historia",
     experience: "Huellas de impacto",

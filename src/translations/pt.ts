@@ -2,7 +2,24 @@ export const pt = {
   footer: {
     rights: "Todos os direitos reservados a Alexandre Paiva"
   },
+  blog: {
+    title: "Caderno de campo",
+    open: "Abrir o caderno inteiro",
+    all: "Todos os artigos",
+    search: "Buscar por título, assunto ou resumo",
+    from: "De",
+    to: "Até",
+    clear: "Limpar filtros",
+    noResults: "Nenhum artigo encontrado.",
+    invalid: "A data inicial deve vir antes da final ou ser igual a ela.",
+    previous: "Anterior",
+    next: "Próxima",
+    page: "Página",
+    of: "de",
+    empty: "Ainda não há artigos publicados.",
+  },
   navbar: {
+    blog: "Notas soltas",
     home: "Início",
     about: "Minha história",
     experience: "Rastros de impacto",

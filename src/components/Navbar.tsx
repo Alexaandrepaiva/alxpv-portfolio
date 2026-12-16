@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -9,6 +11,9 @@ import { Analytics } from "~/lib/analytics";
 
 export function Navbar() {
   const { translations: t } = useLanguage();
+  const path = usePathname();
+  const home = path === "/";
+  const NavLink = home ? "a" : Link;
   const header = useRef<HTMLElement>(null);
   const [active, setActive] = useState("");
   useEffect(() => {
@@ -24,14 +29,18 @@ export function Navbar() {
       frame = 0;
 
       const height = Math.max(1, window.innerHeight - edge);
+      const atEnd =
+        window.scrollY + window.innerHeight >= root.scrollHeight - 2;
       const positions = chapters.map(
         (section) => section.getBoundingClientRect().top - edge,
       );
-      let current = "";
+      let current = home ? "" : "blog";
       chapters.forEach((section, index) => {
         const top = positions[index]!;
-        if (top <= height * 0.24) current = section.id;
-        const progress = Math.max(0, Math.min(1, (1 - top / height) / 0.68));
+        if (atEnd || top <= height * 0.24) current = section.id;
+        const progress = atEnd
+          ? 1
+          : Math.max(0, Math.min(1, (1 - top / height) / 0.68));
         const value = progress.toFixed(3);
         if (section.style.getPropertyValue("--arrival") !== value)
           section.style.setProperty("--arrival", value);
@@ -58,14 +67,14 @@ export function Navbar() {
       window.removeEventListener("resize", schedule);
       root.style.removeProperty("--header-height");
     };
-  }, []);
+  }, [home]);
   return (
     <header
       ref={header}
       className="sticky top-0 z-50 flex flex-wrap items-center justify-between border-b bg-background/95 py-3 backdrop-blur md:py-5"
     >
-      <a
-        href="#home"
+      <NavLink
+        href="/#home"
         aria-label={t.navbar.home}
         onClick={() => Analytics.track("logo clicked")}
         className="flex min-h-11 items-center"
@@ -86,28 +95,28 @@ export function Navbar() {
           className="hidden h-auto dark:block"
           priority
         />
-      </a>
-      <nav className="order-last mt-2 flex w-full justify-between lg:order-none lg:mt-0 lg:w-auto lg:gap-6 xl:gap-10">
-        {(["about", "experience", "education", "projects"] as const).map(
-          (key) => (
-            <a
-              key={key}
-              href={"#" + key}
-              aria-current={active === key ? "location" : undefined}
-              onClick={() =>
-                Analytics.trackWithLabel(key + " button clicked", "navbar")
-              }
-              className="relative flex min-h-11 flex-1 items-center justify-center text-balance text-center text-xs font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current]:text-[var(--ink)] sm:text-sm lg:flex-none"
-            >
-              <span>
-                {t.navbar[key].split(" ").slice(0, -1).join(" ")}{" "}
-                <span className="block sm:inline">
-                  {t.navbar[key].split(" ").at(-1)}
-                </span>
+      </NavLink>
+      <nav className="order-last mt-2 flex w-full justify-between lg:order-none lg:mt-0 lg:w-auto lg:gap-4 xl:gap-8">
+        {(
+          ["about", "experience", "education", "projects", "blog"] as const
+        ).map((key) => (
+          <NavLink
+            key={key}
+            href={!home && key === "blog" ? "/blog" : "/#" + key}
+            aria-current={active === key ? "location" : undefined}
+            onClick={() =>
+              Analytics.trackWithLabel(key + " button clicked", "navbar")
+            }
+            className="relative flex min-h-11 flex-1 items-center justify-center text-balance text-center text-[clamp(.625rem,2.9vw,.75rem)] font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current]:text-[var(--ink)] sm:text-sm lg:flex-none"
+          >
+            <span>
+              {t.navbar[key].split(" ").slice(0, -1).join(" ")}{" "}
+              <span className="block sm:inline">
+                {t.navbar[key].split(" ").at(-1)}
               </span>
-            </a>
-          ),
-        )}
+            </span>
+          </NavLink>
+        ))}
       </nav>
       <div className="flex items-center gap-2">
         <ThemeToggle />
