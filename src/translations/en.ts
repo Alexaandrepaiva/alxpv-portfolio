@@ -19,6 +19,10 @@ export const en = {
     projectsCompleted: "Projects Completed"
   },
   hero: {
+    intro: "I build digital products that bring AI agents into everyday work.",
+    play: "Play animation",
+    pause: "Pause animation",
+    language: "Language",
     title: "Alexandre Paiva",
     subtitles: ["Engineering Vision into Reality", "Computer Engineer", "Agentic Product Engineer", "Software Developer", "Artificial Intelligence Enthusiast", "Tennis Player", "Aspiring Sommelier"],
     description: "Agentic Product Engineer",
@@ -141,12 +145,53 @@ export const en = {
     },
     projects: {
       title: "Built & Shipped",
+      actions: {
+        viewApp: "View app",
+        viewCode: "View code",
+      },
       items: [
         {
-          name: "Project Alpha",
-          description: "A revolutionary web application",
-          technologies: ["React", "Node.js", "PostgreSQL"]
-        }
+          name: "Simulador de tiro",
+          description:
+            "Shooting-range simulator to practice aim and timing with simple scoring. Relevant as a game mechanics + computer-vision experiment. Stack: Python, Pygame, OpenCV.",
+          imageAlt: "Simulador de tiro project screenshot",
+        },
+        {
+          name: "ObraPlan",
+          description:
+            "Construction budgeting and planning app to import reports and generate estimates. Relevant for speeding up quotes and organizing execution. Stack: Nuxt 3 (Vue), Tailwind, MongoDB.",
+          imageAlt: "ObraPlan project screenshot",
+        },
+        {
+          name: "Chinese-kart",
+          description:
+            "3D kart racing game with AI opponents and physics. Relevant as a Panda3D/MVC example and gameplay prototype. Stack: Python, Panda3D, NumPy.",
+          imageAlt: "Chinese-kart project screenshot",
+        },
+        {
+          name: "Mechanical Engineer Portfolio",
+          description:
+            "Portfolio site to showcase work, experience, and contact. Relevant as a production-ready personal website. Stack: Next.js, TypeScript, Tailwind.",
+          imageAlt: "Mechanical Engineer Portfolio project screenshot",
+        },
+        {
+          name: "CampoBasicoRPG",
+          description:
+            "RPG starter project to build core systems and a simple gameplay loop. Relevant as a foundation to extend mechanics and progression. Stack: (add after syncing repo locally).",
+          imageAlt: "CampoBasicoRPG project screenshot",
+        },
+        {
+          name: "Stock-price-tracker",
+          description:
+            "Asset price tracker to monitor tickers and notify users. Relevant for scheduled jobs and data fetching in a web app. Stack: Django, Celery, Redis.",
+          imageAlt: "Stock-price-tracker project screenshot",
+        },
+        {
+          name: "Tutor Mundi Challenge",
+          description:
+            "Technical challenge project focused on shipping a polished, responsive UI. Relevant as a fast delivery and fundamentals showcase. Stack: (add after syncing repo locally).",
+          imageAlt: "Tutor Mundi Challenge project screenshot",
+        },
       ]
     }
   },

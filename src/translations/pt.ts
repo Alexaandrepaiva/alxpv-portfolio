@@ -19,6 +19,10 @@ export const pt = {
     projectsCompleted: "Projetos Concluídos"
   },
   hero: {
+    intro: "Crio produtos digitais que integram agentes de IA ao trabalho do dia a dia.",
+    play: "Reproduzir animação",
+    pause: "Pausar animação",
+    language: "Idioma",
     title: "Alexandre Paiva",
     subtitles: ["Transformando Visão em Realidade", "Engenheiro de Computação", "Agentic Product Engineer", "Desenvolvedor de Software", "Entusiasta de Inteligência Artificial", "Jogador de Tênis", "Aspirante a Sommelier"],
     description: "Agentic Product Engineer",
@@ -141,12 +145,53 @@ export const pt = {
     },
     projects: {
       title: "Desenvolvidos e Entregues",
+      actions: {
+        viewApp: "Ver aplicação",
+        viewCode: "Ver código",
+      },
       items: [
         {
-          name: "Projeto Alpha",
-          description: "Uma aplicação web revolucionária",
-          technologies: ["React", "Node.js", "PostgreSQL"]
-        }
+          name: "Simulador de tiro",
+          description:
+            "Simulador de tiro para treinar mira e timing com pontuação simples. Relevante como experimento de mecânicas de jogo e visão computacional. Stack: Python, Pygame, OpenCV.",
+          imageAlt: "Screenshot do projeto Simulador de tiro",
+        },
+        {
+          name: "ObraPlan",
+          description:
+            "Aplicação de orçamento e planejamento de obras para importar relatórios e gerar estimativas. Relevante para acelerar cotações e organizar a execução. Stack: Nuxt 3 (Vue), Tailwind, MongoDB.",
+          imageAlt: "Screenshot do projeto ObraPlan",
+        },
+        {
+          name: "Chinese-kart",
+          description:
+            "Jogo 3D de corrida de kart com IA e física. Relevante como exemplo de Panda3D/MVC e protótipo de gameplay. Stack: Python, Panda3D, NumPy.",
+          imageAlt: "Screenshot do projeto Chinese-kart",
+        },
+        {
+          name: "Mechanical Engineer Portfolio",
+          description:
+            "Site de portfólio para apresentar trabalhos, experiência e contato. Relevante como website pessoal pronto para produção. Stack: Next.js, TypeScript, Tailwind.",
+          imageAlt: "Screenshot do projeto Mechanical Engineer Portfolio",
+        },
+        {
+          name: "CampoBasicoRPG",
+          description:
+            "Projeto base de RPG para construir sistemas centrais e um loop simples. Relevante como fundação para evoluir mecânicas e progressão. Stack: (adicionar após sincronizar o repo localmente).",
+          imageAlt: "Screenshot do projeto CampoBasicoRPG",
+        },
+        {
+          name: "Stock-price-tracker",
+          description:
+            "Rastreador de preços para acompanhar tickers e notificar usuários. Relevante por jobs agendados e coleta de dados em um web app. Stack: Django, Celery, Redis.",
+          imageAlt: "Screenshot do projeto Stock-price-tracker",
+        },
+        {
+          name: "Tutor Mundi Challenge",
+          description:
+            "Projeto de desafio técnico focado em entregar uma UI polida e responsiva. Relevante como vitrine de entrega rápida e fundamentos. Stack: (adicionar após sincronizar o repo localmente).",
+          imageAlt: "Screenshot do projeto Tutor Mundi Challenge",
+        },
       ]
     }
   },

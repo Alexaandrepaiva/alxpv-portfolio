@@ -1,58 +1,54 @@
 "use client";
-
-import { useLanguage } from "~/contexts/LanguageContext";
-import { LanguageSelector } from "~/components/LanguageSelector";
-import { ThemeToggle } from "~/components/ThemeToggle";
-import { Analytics } from "~/lib/analytics";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
-
-const navItems = [
-  { href: "/about", label: "about" },
-  { href: "/experience", label: "experience" },
-  { href: "/education", label: "education" },
-  { href: "/projects", label: "projects" },
-];
+import { useLanguage } from "~/contexts/LanguageContext";
+import { LanguageSelector } from "./LanguageSelector";
+import { ThemeToggle } from "./ThemeToggle";
+import { Analytics } from "~/lib/analytics";
 
 export function Navbar() {
-  const { translations } = useLanguage();
-
+  const { translations: t } = useLanguage();
+  const path = usePathname();
   return (
-    <nav className="md:fixed relative top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto max-w-[90rem] px-4">
-        <div className="flex h-14 items-center justify-between">
-          <div className="flex items-center">
-            <Link 
-              href="/" 
-              className="flex items-center space-x-2"
-              onClick={() => Analytics.track('logo clicked')}
+    <header className="flex flex-wrap items-center justify-between border-b py-3 md:py-5">
+      <Link
+        href="/"
+        aria-label={t.navbar.home}
+        onClick={() => Analytics.track("logo clicked")}
+        className="flex items-center gap-2 text-xl font-semibold tracking-[-.06em]"
+      >
+        <svg
+          aria-hidden
+          width="30"
+          height="30"
+          viewBox="0 0 30 30"
+          fill="currentColor"
+        >
+          <path d="M0 26 12 4h5L5 26zm9 0L20 6l10 20h-6l-4-9-5 9z" />
+        </svg>
+        alxpv
+      </Link>
+      <nav className="order-last mt-2 flex w-full justify-between md:order-none md:mt-0 md:w-auto md:gap-6 lg:gap-10">
+        {(["about", "experience", "education", "projects"] as const).map(
+          (key) => (
+            <Link
+              key={key}
+              href={"/" + key}
+              aria-current={path === "/" + key ? "page" : undefined}
+              onClick={() =>
+                Analytics.trackWithLabel(key + " button clicked", "navbar")
+              }
+              className="py-3 text-[clamp(.73rem,3.35vw,.9rem)] font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current]:text-[var(--ink)] aria-[current]:underline aria-[current]:underline-offset-8"
             >
-              <Image src="/alxpv-black.png" alt="ALXPV Logo" width={80} height={30} className="h-auto dark:hidden" priority />
-              <Image src="/alxpv-white.png" alt="ALXPV Logo" width={80} height={30} className="h-auto hidden dark:block" priority />
+              {t.navbar[key]}
             </Link>
-          </div>
-
-          <div className="hidden md:flex md:flex-1 md:justify-center">
-            <div className="flex items-center space-x-1">
-              {navItems.map((item) => (
-                <Link 
-                  key={item.href}
-                  href={item.href}
-                  className="group inline-flex h-9 w-max items-center justify-center px-4 py-2 text-sm font-medium transition-colors hover:text-primary focus:outline-none disabled:pointer-events-none disabled:opacity-50"
-                  onClick={() => Analytics.trackWithLabel(`${item.label} button clicked`, 'navbar')}
-                >
-                  {translations.navbar[item.label as keyof typeof translations.navbar]}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <LanguageSelector />
-          </div>
-        </div>
+          ),
+        )}
+      </nav>
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+        <LanguageSelector />
       </div>
-    </nav>
+    </header>
   );
 }

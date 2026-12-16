@@ -18,12 +18,12 @@ export function ThemeToggle() {
   }, []);
 
   if (!mounted) {
-    return <Button size="icon" variant="ghost" className="w-9 h-9" disabled />;
+    return <Button size="icon" variant="ghost" className="h-9 w-9" disabled />;
   }
 
   const handleToggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    Analytics.trackWithLabel('theme button clicked', newTheme);
+    const newTheme = theme === "dark" ? "light" : "dark";
+    Analytics.trackWithLabel("theme button clicked", newTheme);
     toggleTheme();
   };
 
@@ -32,16 +32,19 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={handleToggleTheme}
-      className="relative w-9 h-9 overflow-hidden flex items-center justify-center"
-      title={theme === "dark" ? translations.theme.light : translations.theme.dark}
+      className="relative flex h-9 w-9 items-center justify-center overflow-hidden"
+      aria-label={translations.theme.toggle}
+      title={
+        theme === "dark" ? translations.theme.light : translations.theme.dark
+      }
     >
-      <Sun 
+      <Sun
         className={`absolute transition-all duration-500 ${
           theme === "dark" ? "rotate-0 opacity-100" : "rotate-90 opacity-0"
         }`}
         size={18}
       />
-      <Moon 
+      <Moon
         className={`absolute transition-all duration-500 ${
           theme === "light" ? "rotate-0 opacity-100" : "-rotate-90 opacity-0"
         }`}
@@ -49,4 +52,4 @@ export function ThemeToggle() {
       />
     </Button>
   );
-} 
+}

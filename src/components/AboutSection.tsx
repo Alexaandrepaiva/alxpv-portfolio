@@ -9,42 +9,43 @@ export function AboutSection() {
 
   return (
     <section className="w-full">
-      <div className="w-full max-w-5xl mx-auto">
-        {/* Title */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">{translations.about.title}</h1>
-        </div>
-        
+      <div className="mx-auto w-full max-w-5xl">
+        <p className="caption mb-4">01 / {translations.navbar.about}</p>
+        <h1 className="page-title">{translations.about.title}</h1>
         {/* Content Layout */}
-        <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center">
+        <div className="flex flex-col items-center gap-8 md:flex-row md:gap-16">
           {/* Picture */}
           <div className="flex-shrink-0">
-            <div className="relative h-[280px] w-[280px] md:h-[400px] md:w-[400px] rounded-full bg-gradient-to-b from-primary/50 to-primary overflow-hidden">
+            <div className="relative h-[280px] w-[280px] overflow-hidden rounded-xl bg-gradient-to-b from-primary/50 to-primary grayscale md:h-[34vw] md:max-h-[420px] md:w-[28vw] md:max-w-[340px]">
               <Image
                 src="https://xudeeen93p.ufs.sh/f/2Dz3NNXn6l0slhqsVwismona3bLFcUqM76ZeEQOCSI12hvYd"
-                alt="Profile picture"
+                alt={translations.hero.title}
+                sizes="(min-width:768px) 340px,280px"
                 fill
                 className="object-cover object-center"
                 priority
               />
             </div>
           </div>
-          
+
           {/* Experience Stats - Mobile Only */}
-          <div className="md:hidden flex justify-center">
+          <div className="flex justify-center md:hidden">
             <ExperienceStats />
           </div>
-          
+
           {/* Text */}
-          <div className="flex flex-col gap-6 text-center md:text-left md:justify-center">
+          <div className="flex flex-col gap-6 text-left md:justify-center">
             {translations.about.paragraphs.map((paragraph, index) => (
-              <p key={index} className="text-muted-foreground text-lg leading-relaxed">
+              <p
+                key={index}
+                className="leading-relaxed text-muted-foreground lg:text-lg"
+              >
                 {paragraph}
               </p>
             ))}
-            
+
             {/* Experience Stats - Desktop Only */}
-            <div className="mt-4 hidden md:flex justify-start">
+            <div className="mt-4 hidden justify-start md:flex">
               <ExperienceStats />
             </div>
           </div>

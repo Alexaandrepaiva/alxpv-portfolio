@@ -7,11 +7,9 @@ export function ExperienceSection() {
   const { translations } = useLanguage();
 
   return (
-    <div className="space-y-8">
-      <h2 className="text-3xl font-bold text-center mb-8 md:mb-12">
-        {translations.sections.experience.title}
-      </h2>
-
+    <div className="w-full">
+      <p className="caption mb-4">02 / {translations.navbar.experience}</p>
+      <h1 className="page-title">{translations.sections.experience.title}</h1>
       <Experience />
     </div>
   );
